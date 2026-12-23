@@ -4,7 +4,7 @@
 const VERSION="uxq-__BUILD__", FONTS="uxq-fonts";
 const ASSETS=["./","index.html","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","css/app.css",
  "js/data.js","js/content-pro.js","js/content-ui.js","js/content-platform.js","js/content-figma.js","js/notes.js","js/content-ux.js",
- "js/diagrams.js","js/glossary.js","js/content-testing.js","js/db.js","js/engine.js","js/views.js","js/hunt.js","js/quiz.js","js/sim.js","js/ai.js"];
+ "js/diagrams.js","js/glossary.js","js/content-testing.js","js/content-consistency.js","js/db.js","js/engine.js","js/views.js","js/hunt.js","js/quiz.js","js/sim.js","js/ai.js"];
 
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(VERSION).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });

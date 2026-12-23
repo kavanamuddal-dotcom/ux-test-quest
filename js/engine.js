@@ -115,6 +115,7 @@ function recordBest(id,pct,details={}){
   if((S.best.methods||0)>=80) award("methods");
   if((S.best.testing||0)>=80) award("testing");
   if((S.best.strategy||0)>=80) award("strategy");
+  if((S.best.consistency||0)>=80) award("consistency");
   if(d("ethics:0")&&(S.best.uxproc||0)>=80) award("uxproc");
   if(d("sim:s1")&&d("sim:s2")) award("observer");
   if((S.best.exam||0)>=70) award("grad");

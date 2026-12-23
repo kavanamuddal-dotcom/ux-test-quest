@@ -25,7 +25,7 @@ Every push to `main` runs the **Check & deploy** GitHub Actions workflow (`.gith
 You don't need to install anything. Progress is saved in your browser (localStorage).
 
 ## What's inside
-29 missions across 9 chapters on a career map. Missions unlock in order; turn on *Free play* in Profile to skip ahead.
+30 missions across 9 chapters on a career map. Missions unlock in order; turn on *Free play* in Profile to skip ahead.
 
 | Chapter | Missions |
 |---|---|
@@ -37,9 +37,9 @@ You don't need to install anything. Progress is saved in your browser (localStor
 | 6 · In the Lab | 2 live **Observation Room** sessions (watch a participant think aloud, flag issues in real time, rate severity) · Facilitation Under Pressure |
 | 7 · Inclusive Design | 3 WCAG audits, including the WCAG 2.2 criteria (focus obscured, dragging, accessible auth, redundant entry) |
 | 8 · Analysis & Stats | Severity Triage · Stats Lab (adjusted-Wald CIs, geometric means, SRM, peeking, SUS percentiles) |
-| 9 · Certification | 22-question mixed exam. Score 70% to unlock a printable certificate |
+| 9 · Certification | 23-question mixed exam. Score 70% to unlock a printable certificate |
 
-There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 24 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 100 sections across 11 topics (foundations, **UX research methods**, **UX design process end to end**, heuristics, UI design, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with a **clickable glossary of 285 terms** (click any underlined term, or double-click any word, for its full form and meaning; plus a 📖 Glossary tab A–Z) and **25 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
+There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 25 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 110 sections across 13 topics (foundations, **UX research methods**, **types of testing**, **UX design process end to end**, heuristics, UI design, **consistency models**, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with a **clickable glossary of 302 terms** (click any underlined term, or double-click any word, for its full form and meaning; plus a 📖 Glossary tab A–Z) and **28 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
 
 **Keys:** A–D to answer · 0–4 for severity · Enter for next · Space to flag in the Observation Room · P to pause · Esc to close dialogs.
 
@@ -58,6 +58,7 @@ js/glossary.js      glossary terms, auto-linking, meaning popover, Glossary tab
 js/ai.js            UX Mentor: built-in tutor over the notes + glossary (offline)
 sw.js               service worker for offline play; manifest.webmanifest + icons for install
 js/content-testing.js  competitive analysis, SWOT/TOWS/PESTLE, Kano/MaxDiff, co-design; Types of testing topic (A/B, MVT, bandits, guerrilla, Wizard of Oz, fake-door, beta, benchmark, eye tracking, UX vs QA vs UAT), 2 missions, 4 diagrams
+js/content-consistency.js  Consistency models topic (visual, functional, internal, external, content; Norman's three models; when to break it; audits; design systems), Consistency Lab mission, 3 diagrams
 js/content-figma.js Figma essentials chapter; wires extra missions, badges, exam recipe
 js/db.js            browser database (IndexedDB, localStorage fallback), backup export/import
 js/engine.js        state, XP, badges, sound, effects

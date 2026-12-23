@@ -184,7 +184,7 @@ VIEWS.achievements=function(){
 
 /* ---------- HANDBOOK ---------- */
 let HB="foundations", HBMODE="notes", HBQ="";
-const HB_LABEL={foundations:"🧭 Foundations",research:"🔬 Research methods",testing:"🔀 Testing types",process:"🧩 UX process",heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",design:"🧪 Study design",session:"🎙️ Facilitation",a11y:"♿ WCAG 2.2",stats:"📊 Severity & stats"};
+const HB_LABEL={foundations:"🧭 Foundations",research:"🔬 Research methods",testing:"🔀 Testing types",process:"🧩 UX process",heur:"🔍 Heuristics",ui:"🎨 UI design",consistency:"🔁 Consistency",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",design:"🧪 Study design",session:"🎙️ Facilitation",a11y:"♿ WCAG 2.2",stats:"📊 Severity & stats"};
 function refCards(HB){
   const T={heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",a11y:"♿ WCAG 2.2",design:"🧪 Study design",session:"🎙️ Facilitation",stats:"📊 Severity & stats"};
   const card=(e,t,b)=>`<div class="card"><div class="hcard-h"><span class="e">${e}</span><h3 style="margin:0">${t}</h3></div>${b}</div>`;
@@ -258,7 +258,7 @@ function renderHB(){
   } else {
     const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map(k=>`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)">${HB_LABEL[k]} <span class="tcount"></span></button>`).join("")}<button role="tab" aria-selected="${HB==="glossary"}" class="tab gtab ${HB==="glossary"?"on":""}" onclick="HB='glossary';renderHB();scrollTo(0,0)">📖 Glossary <span class="tcount">${GLOSSARY.length}</span></button></div>`;
     if(HB==="glossary") body=tabs+`<div id="glhost">${glossaryHTML()}</div>`; else {
-    const N=NOTES[HB]; const hasRef=!["foundations","research","process","testing"].includes(HB);
+    const N=NOTES[HB]; const hasRef=!["foundations","research","process","testing","consistency"].includes(HB);
     const modes=`<div class="seg noprint"><button class="${HBMODE==="notes"?"on":""}" onclick="HBMODE='notes';renderHB()">📘 Study notes</button>${hasRef?`<button class="${HBMODE==="ref"?"on":""}" onclick="HBMODE='ref';renderHB()">⚡ Quick reference</button>`:""}</div>`;
     if(HBMODE==="ref"&&hasRef) body=tabs+modes+`<div class="hb">${refCards(HB)}</div>`;
     else body=tabs+modes+`<div class="notes-wrap"><nav class="toc noprint"><b>${N.icon} ${N.title}</b>${N.sections.map((s,i)=>`<a href="#n-${s.id}" data-id="${s.id}" onclick="event.preventDefault();document.getElementById('n-${s.id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.t}</a>`).join("")}</nav>

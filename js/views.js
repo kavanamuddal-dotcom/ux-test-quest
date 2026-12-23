@@ -184,7 +184,7 @@ VIEWS.achievements=function(){
 
 /* ---------- HANDBOOK ---------- */
 let HB="foundations", HBMODE="notes", HBQ="";
-const HB_LABEL={foundations:"🧭 Foundations",heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",design:"🧪 Study design",session:"🎙️ Facilitation",a11y:"♿ WCAG 2.2",stats:"📊 Severity & stats"};
+const HB_LABEL={foundations:"🧭 Foundations",research:"🔬 Research methods",process:"🧩 UX process",heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",design:"🧪 Study design",session:"🎙️ Facilitation",a11y:"♿ WCAG 2.2",stats:"📊 Severity & stats"};
 function refCards(HB){
   const T={heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",a11y:"♿ WCAG 2.2",design:"🧪 Study design",session:"🎙️ Facilitation",stats:"📊 Severity & stats"};
   const card=(e,t,b)=>`<div class="card"><div class="hcard-h"><span class="e">${e}</span><h3 style="margin:0">${t}</h3></div>${b}</div>`;
@@ -221,6 +221,7 @@ function noteHTML(s,showTopic){
    <header class="note-h"><div>${showTopic?`<div class="pill sm">${HB_LABEL[s.topic]}</div>`:""}<h2>${s.t}</h2></div>
     <label class="studied noprint"><input type="checkbox" ${done?"checked":""} onchange="markStudied('${s.id}',this.checked)"> Studied</label></header>
    <div class="note-o">${s.o}</div>
+   ${typeof DIAGRAMS!=="undefined"&&DIAGRAMS[s.id]?dgHTML(s.id):""}
    ${s.k?`<h4>🔑 Key points</h4><ul class="keys">${li(s.k)}</ul>`:""}
    ${s.ex?`<div class="nbox ex"><b>💡 Example</b><p>${s.ex}</p></div>`:""}
    ${s.m?`<div class="nbox mis"><b>⚠️ Common mistakes</b><ul>${li(s.m)}</ul></div>`:""}
@@ -256,7 +257,7 @@ function renderHB(){
   } else {
     const N=NOTES[HB];
     const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map(k=>`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)">${HB_LABEL[k]} <span class="tcount"></span></button>`).join("")}</div>`;
-    const hasRef=HB!=="foundations";
+    const hasRef=!["foundations","research","process"].includes(HB);
     const modes=`<div class="seg noprint"><button class="${HBMODE==="notes"?"on":""}" onclick="HBMODE='notes';renderHB()">📘 Study notes</button>${hasRef?`<button class="${HBMODE==="ref"?"on":""}" onclick="HBMODE='ref';renderHB()">⚡ Quick reference</button>`:""}</div>`;
     if(HBMODE==="ref"&&hasRef) body=tabs+modes+`<div class="hb">${refCards(HB)}</div>`;
     else body=tabs+modes+`<div class="notes-wrap"><nav class="toc noprint"><b>${N.icon} ${N.title}</b>${N.sections.map((s,i)=>`<a href="#n-${s.id}" data-id="${s.id}" onclick="event.preventDefault();document.getElementById('n-${s.id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.t}</a>`).join("")}</nav>
@@ -264,7 +265,7 @@ function renderHB(){
   }
   main().innerHTML=`<div class="hb-top noprint"><input id="hbq" class="hbq" type="search" placeholder="🔎 Search all notes (e.g. contrast, auto layout, SUS, sample size)…" value="${esc(HBQ)}" oninput="hbSearch(this.value)">
     <div id="hbprog" class="hbprog"></div><button class="btn plain sm" onclick="window.print()">🖨️ Print / PDF</button></div>${body}`;
-  hbProgress();
+  hbProgress(); initDiagrams(main());
 }
 VIEWS.handbook=function(tab){
   if(typeof tab==="string"){ if(NOTES[tab]){HB=tab;HBMODE="notes";} HBQ=""; }

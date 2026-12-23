@@ -170,5 +170,5 @@ const FIGMA_HANDBOOK = [
 const EXAM_RECIPE=[["hunt","heur",1],["hunt","a11y",1],["hunt","ui",1],["hunt","resp",1],["hunt","figma",1],
   ["quiz","laws",1],["quiz","platforms",1],["quiz","responsive",1],["quiz","figmaq",1],
   ["quiz","studio",2],["quiz","critique",1],["quiz","facil",2],["quiz","triage",1],["quiz","stats",2]];
-const EXAM_N=EXAM_RECIPE.reduce((a,r)=>a+r[2],0);
+var EXAM_N=EXAM_RECIPE.reduce((a,r)=>a+r[2],0);
 MISSIONS.find(m=>m.id==="exam").learn=[`${EXAM_N} mixed questions across every chapter`,"70% to earn your certificate"];

@@ -56,21 +56,21 @@ function showQ(){
 function answerQ(btn){
   const q=Q.qs[Q.i]; let pts=0,cls="bad",title="";
   if(q.type==="mc"){
-    const i=+btn.dataset.i; $$(".opt").forEach(b=>{b.disabled=true; if(+b.dataset.i===q.a)b.classList.add("right");});
+    const i=+btn.dataset.i; Q.pick=i; $$(".opt").forEach(b=>{b.disabled=true; if(+b.dataset.i===q.a)b.classList.add("right");});
     if(i===q.a){pts=10;cls="good";title=["Exactly right.","Spot on.","That's the senior call.","Correct."][Math.random()*4|0];} else {btn.classList.add("wrong");title="Not the best call.";}
   } else if(q.type==="scale"){
-    const v=+btn.dataset.i,d=Math.abs(v-q.a); $$(".opt").forEach(b=>{b.disabled=true; if(+b.dataset.i===q.a)b.classList.add("right");});
+    const v=+btn.dataset.i,d=Math.abs(v-q.a); Q.pick=v; $$(".opt").forEach(b=>{b.disabled=true; if(+b.dataset.i===q.a)b.classList.add("right");});
     if(d===0){pts=10;cls="good";title=`Spot on: severity ${q.a} (${SEV[q.a][1]}).`;}
     else if(d===1){pts=5;cls="mid";btn.classList.add("wrong");title=`Close. Panel consensus: ${q.a} (${SEV[q.a][1]}).`;}
     else {btn.classList.add("wrong");title=`Panel consensus: ${q.a} (${SEV[q.a][1]}).`;}
   } else {
     const inp=$("#numv"); if(inp.value.trim()===""){inp.focus();return;}
-    const v=parseFloat(inp.value); inp.disabled=true; $("#numgo").disabled=true;
+    const v=parseFloat(inp.value); Q.pick=v; inp.disabled=true; $("#numgo").disabled=true;
     if(Math.abs(v-q.a)<=q.tol+1e-9){pts=10;cls="good";title=`Correct: ${q.a}${q.unit||""}`;} else title=`You answered ${v}${q.unit||""}. Correct: ${q.a}${q.unit||""}`;
   }
   Q.pts+=pts; answered(pts===10); if(pts) addXP(pts*2); beep(pts===10?"good":pts?"soft":"bad");
   Q.log.push({q:q.q,ctx:q.ctx,ok:pts===10,part:pts===5,x:q.x});
-  $("#fb").innerHTML=`<div class="fb ${cls}"><h4>${esc(title)}${pts?` <span class="pill good">+${pts*2} XP</span>`:""}</h4><p>${q.x}</p></div>`;
+  $("#fb").innerHTML=`<div class="fb ${cls}"><h4>${esc(title)}${pts?` <span class="pill good">+${pts*2} XP</span>`:""}</h4><p>${q.x}</p>${pts<10&&typeof aiExplainQuiz==="function"?`<button class="chip aiq-btn" onclick="aiExplainQuiz()">✨ Why was I wrong? Ask the mentor</button>`:""}</div>`;
   const pi=$$("#qpips i")[Q.i]; if(pi) pi.className=pts===10?"ok":pts?"part":"bad";
   const n=$("#qnext"); n.classList.remove("hidden"); n.focus();
 }

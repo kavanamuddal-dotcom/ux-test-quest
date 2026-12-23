@@ -722,3 +722,35 @@ details.rv p{margin:8px 0 0;color:var(--muted)}
 .tcard.dim{opacity:.32}
 .tcard.top{transform:translateZ(calc(48px - var(--r) * 12px));background:linear-gradient(135deg,rgba(253,224,71,.6),rgba(255,255,255,.15));box-shadow:0 0 26px rgba(253,224,71,.55)}
 .abrow{position:absolute;left:30px;right:30px;top:52px;display:flex;justify-content:space-around;transform-style:preserve-3d}
+/* ============ UX MENTOR (AI) ============ */
+.aifab{position:fixed;right:20px;bottom:20px;z-index:150;border:0;border-radius:99px;padding:12px 18px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(120deg,#5b4cf0,#0891b2);box-shadow:0 12px 30px rgba(91,76,240,.4);cursor:pointer;transition:transform .2s}
+.aifab:hover{transform:translateY(-2px) scale(1.03)}
+.aip{position:fixed;right:16px;bottom:16px;top:16px;z-index:160;width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;
+ background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));box-shadow:var(--shadow-lg);animation:gpIn .2s}
+.aip[hidden],.aifab[hidden],.aiset[hidden],.aictx[hidden]{display:none}
+.aip-h{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--border);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent)}
+.aimode{font-size:11.5px;font-weight:700;margin-top:2px}.aimode.claude{color:var(--good)}.aimode.offline{color:var(--warn)}.aimode.nokey{color:var(--muted)}
+.aib{border:0;background:var(--surface-2);border-radius:9px;min-width:30px;height:30px;cursor:pointer;font-size:14px}
+.linkish{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline}
+.aiset{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:4px;background:var(--surface)}
+.aiset input,.aiset select{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:13px}
+.ailog{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ai-hello p{margin:0 0 10px}.ai-hello .chip{margin:0 6px 6px 0;text-align:left}
+.aim{max-width:92%;padding:10px 13px;border-radius:16px;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+.aim.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:5px;white-space:pre-wrap}
+.aim.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:5px}
+.aim.bot p{margin:0 0 8px}.aim.bot p:last-child{margin-bottom:0}.aim.bot ul,.aim.bot ol{margin:4px 0 8px;padding-left:20px}.aim.bot h5{margin:8px 0 4px;font-size:14px}
+.aim.bot code{background:var(--surface-2);padding:1px 5px;border-radius:5px;font-size:12.5px}
+.aisrc{margin-top:8px;font-size:11px;color:var(--muted);font-weight:700}
+.ai-card{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--surface-2)}.ai-card p{margin:4px 0 6px}.ai-card ul{margin:0 0 6px}
+.aierr{color:var(--warn);font-weight:600}
+.aityping{display:inline-flex;gap:4px}.aityping i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:aidot 1s infinite}.aityping i:nth-child(2){animation-delay:.15s}.aityping i:nth-child(3){animation-delay:.3s}
+@keyframes aidot{50%{opacity:.25;transform:translateY(-3px)}}
+.aictx{margin:0 16px 6px;padding:6px 10px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.aiin{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--border)}
+.aiin textarea{flex:1;resize:none;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:14px;padding:9px 11px}
+.ai-ask{font-size:12.5px;padding:5px 10px;background:linear-gradient(120deg,var(--accent-soft),transparent)}
+.aiq-btn{margin-top:8px}
+.gp-ai{background:linear-gradient(120deg,rgba(91,76,240,.14),rgba(8,145,178,.12))}
+@media (max-width:640px){.aip{top:auto;height:82vh;right:8px;left:8px;bottom:8px;width:auto}.aifab span{display:none}.aifab{padding:13px 15px}}
+@media print{.aifab,.aip{display:none!important}}

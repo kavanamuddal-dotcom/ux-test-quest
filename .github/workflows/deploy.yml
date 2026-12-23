@@ -36,6 +36,14 @@ jobs:
             echo "ok  $f"
           done
 
+      - name: Verify the offline service worker caches every file
+        run: |
+          for f in $(grep -oE '(src|href)="[^":]+\.(js|css|webmanifest|png)"' index.html | sed -E 's/.*="([^"]+)"/\1/'); do
+            grep -q "\"$f\"" sw.js || { echo "::error::sw.js ASSETS is missing $f (would break offline mode)"; exit 1; }
+          done
+          grep -oE '"(js|css)/[^"]+"|"[a-z0-9-]+\.(png|svg|webmanifest)"' sw.js | tr -d '"' | while read -r f; do test -f "$f" || { echo "::error::sw.js caches missing file $f"; exit 1; }; done
+          echo "service worker asset list OK"
+
       - name: Smoke-test game content loads
         run: |
           node -e '
@@ -68,7 +76,8 @@ jobs:
       - name: Assemble site (game files only)
         run: |
           mkdir _site
-          cp -r index.html css js .nojekyll _site/
+          cp -r index.html css js sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png .nojekyll _site/
+          sed -i "s/__BUILD__/${GITHUB_SHA::8}/" _site/sw.js
           find _site -type f | sort
 
       - uses: actions/upload-pages-artifact@v5

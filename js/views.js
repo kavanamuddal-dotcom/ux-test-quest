@@ -219,7 +219,7 @@ function noteHTML(s,showTopic){
   const goes=(s.go||[]).map(id=>{const m=mById(id); return m?`<button class="chip" onclick="openMission('${id}')">${missionIcon(m)} ${esc(missionTitle(m))}</button>`:"";}).join("");
   return `<article class="note ${done?"done":""}" id="n-${s.id}">
    <header class="note-h"><div>${showTopic?`<div class="pill sm">${HB_LABEL[s.topic]}</div>`:""}<h2>${s.t}</h2></div>
-    <label class="studied noprint"><input type="checkbox" ${done?"checked":""} onchange="markStudied('${s.id}',this.checked)"> Studied</label></header>
+    <div class="row noprint" style="gap:8px;align-items:center"><button class="chip ai-ask" onclick="aiAboutNote('${s.id}')" title="Ask the UX mentor about this section">✨ Ask</button><label class="studied noprint"><input type="checkbox" ${done?"checked":""} onchange="markStudied('${s.id}',this.checked)"> Studied</label></div></header>
    <div class="note-o">${s.o}</div>
    ${typeof DIAGRAMS!=="undefined"&&DIAGRAMS[s.id]?dgHTML(s.id):""}
    ${s.k?`<h4>🔑 Key points</h4><ul class="keys">${li(s.k)}</ul>`:""}

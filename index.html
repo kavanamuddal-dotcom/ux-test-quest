@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b4cf0">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -38,6 +41,8 @@
 <script src="js/hunt.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/sim.js"></script>
-<script>DB.init().then(st=>{loadState(st);boot();});</script>
+<script src="js/ai.js"></script>
+<script>DB.init().then(st=>{loadState(st);boot();});
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

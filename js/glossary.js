@@ -318,6 +318,7 @@ function glossShow(g,anchor,query){
   const p=document.createElement("div"); p.id="gpop"; p.className="gpop"; p.setAttribute("role","dialog"); p.setAttribute("aria-label","Meaning"); p._from=anchor;
   p.innerHTML=`<button class="gp-x" aria-label="Close" onclick="glossClose()">✕</button>`+(g?glossEntryHTML(g):`<div class="gp-h"><span class="gp-cat">🔎 Look up</span><b class="gp-t">“${esc(query)}”</b></div>
     <p class="gp-d">This isn't in the glossary yet. Search the Handbook notes for it instead:</p><button class="gp-go" onclick="glossSearch(${JSON.stringify(String(query)).replace(/"/g,"&quot;")})">🔎 Search notes for “${esc(query)}”</button>`);
+  if(typeof aiAboutTerm==="function"){ const b=document.createElement("button"); b.className="gp-go gp-ai"; b.textContent="✨ Ask the mentor for an example"; const term=g?g.t:String(query); b.onclick=()=>aiAboutTerm(term); p.appendChild(b); }
   document.body.appendChild(p);
   const r=anchor.getBoundingClientRect(), pw=p.offsetWidth, ph=p.offsetHeight, vw=innerWidth, vh=innerHeight;
   if(vw<640){ p.classList.add("sheet"); }

@@ -7,6 +7,9 @@ A game for sharpening UX testing skills, aimed at practitioners with about 3 yea
 
 Your progress is stored only in your own browser (IndexedDB). Use Profile → *Export backup* to move it between devices.
 
+## Deployment
+Every push to `main` runs the **Check & deploy** GitHub Actions workflow (`.github/workflows/deploy.yml`). It syntax-checks the JavaScript, verifies every referenced asset exists, and smoke-tests that all missions point at real content. Only if those pass does it publish the game files to GitHub Pages. Pull requests run the checks without deploying.
+
 ## Run it locally
 - Double-click **`start.command`**. It starts a local server and opens http://localhost:8765, or
 - Open `index.html` directly in Chrome, Safari or Firefox.

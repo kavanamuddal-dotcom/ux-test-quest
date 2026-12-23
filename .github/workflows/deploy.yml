@@ -1,0 +1,79 @@
+name: Check & deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Syntax-check JavaScript
+        run: for f in js/*.js; do echo "node --check $f"; node --check "$f"; done
+
+      - name: Verify every script/stylesheet referenced by index.html exists
+        run: |
+          grep -oE '(src|href)="(js|css)/[^"]+"' index.html | sed -E 's/.*="([^"]+)"/\1/' | while read -r f; do
+            test -f "$f" || { echo "::error::index.html references missing file $f"; exit 1; }
+            echo "ok  $f"
+          done
+
+      - name: Smoke-test game content loads
+        run: |
+          node -e '
+            const fs=require("fs"), vm=require("vm");
+            const ctx={console}; vm.createContext(ctx);
+            for (const f of ["js/data.js","js/content-pro.js"]) vm.runInContext(fs.readFileSync(f,"utf8"),ctx,{filename:f});
+            const r=vm.runInContext(`({
+              missions: MISSIONS.length,
+              hunts: Object.values(HUNTS).reduce((a,h)=>a+h.levels.length,0),
+              quizQs: Object.values(QUIZZES).reduce((a,q)=>a+q.qs.length,0),
+              sessions: Object.keys(SESSIONS).length,
+              bad: MISSIONS.filter(m=>m.kind==="hunt"?!HUNTS[m.mod]?.levels[m.li]:m.kind==="sim"?!SESSIONS[m.mod]:m.mod!=="exam"&&!QUIZZES[m.mod]).map(m=>m.id)
+            })`,ctx);
+            console.log(r);
+            if(r.bad.length){console.error("::error::Missions point at missing content: "+r.bad.join(", "));process.exit(1);}
+          '
+
+  deploy:
+    name: Deploy
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+
+      - name: Assemble site (game files only)
+        run: |
+          mkdir _site
+          cp -r index.html css js .nojekyll _site/
+          find _site -type f | sort
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -29,13 +29,13 @@ function missionTitle(m){
   return QUIZZES[m.mod].title;
 }
 function missionType(m){
-  if(m.kind==="hunt") return {heur:"Heuristic review",a11y:"Accessibility audit",ui:"Design critique"}[m.mod];
+  if(m.kind==="hunt") return HUNTS[m.mod].type;
   if(m.kind==="sim") return "Live observation";
   if(m.mod==="exam") return "Exam";
   return m.mod==="triage"?"Severity rating":m.mod==="duel"?"Design duel":"Scenario challenge";
 }
 function missionIcon(m){
-  if(m.kind==="hunt") return {heur:"🔍",a11y:"♿",ui:"🎨"}[m.mod];
+  if(m.kind==="hunt") return HUNTS[m.mod].mi;
   if(m.kind==="sim") return "🎥";
   if(m.mod==="exam") return "🎓";
   return QUIZZES[m.mod].icon;
@@ -109,6 +109,9 @@ function recordBest(id,pct,details={}){
   if(["a11y:0","a11y:1","a11y:2"].every(d)) award("a11y");
   if(["ui:0","ui:1"].every(d)) award("ui");
   ["studio","critique","facil","triage","stats","duel","laws"].forEach(k=>{if((S.best[k]||0)>=80) award(k);});
+  if((S.best.platforms||0)>=80) award("platform");
+  if(d("resp:0")&&(S.best.responsive||0)>=80) award("resp");
+  if(d("figma:0")&&(S.best.figmaq||0)>=80) award("figma");
   if(d("sim:s1")&&d("sim:s2")) award("observer");
   if((S.best.exam||0)>=70) award("grad");
   return prev;

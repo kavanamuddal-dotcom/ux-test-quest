@@ -41,7 +41,7 @@ jobs:
           node -e '
             const fs=require("fs"), vm=require("vm");
             const ctx={console}; vm.createContext(ctx);
-            for (const f of ["js/data.js","js/content-pro.js","js/content-ui.js"]) vm.runInContext(fs.readFileSync(f,"utf8"),ctx,{filename:f});
+            for (const f of ["js/data.js","js/content-pro.js","js/content-ui.js","js/content-platform.js","js/content-figma.js"]) vm.runInContext(fs.readFileSync(f,"utf8"),ctx,{filename:f});
             const r=vm.runInContext(`({
               missions: MISSIONS.length,
               hunts: Object.values(HUNTS).reduce((a,h)=>a+h.levels.length,0),

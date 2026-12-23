@@ -15,7 +15,7 @@ VIEWS.hunt=function(m){
     <div class="hside">
      <div class="card" style="padding:14px"><div class="row"><button class="btn plain grow" onclick="hint()">💡 Hint <span class="xs muted">−10 XP</span></button><button class="btn ghost grow" onclick="finishHunt(true)">Finish</button></div>
       <p class="xs muted" style="margin:10px 0 0">1st try +25 · 2nd try +15 · revealed +5 · each miss −3% of the final score.</p></div>
-     <div class="card" style="padding:14px"><div class="panel-tabs"><button data-t="log" class="on">Findings</button><button data-t="cheat">${{heur:"Heuristics",a11y:"WCAG",ui:"UI principles"}[m.mod]} cheat sheet</button></div><div id="hpanel"></div></div>
+     <div class="card" style="padding:14px"><div class="panel-tabs"><button data-t="log" class="on">Findings</button><button data-t="cheat">${M.cheat} cheat sheet</button></div><div id="hpanel"></div></div>
     </div>
    </div>`;
   const st=$("#stage"), lens=$("#lens");
@@ -24,12 +24,7 @@ VIEWS.hunt=function(m){
   st.addEventListener("pointerleave",()=>lens.style.display="none");
   $$(".panel-tabs button").forEach(b=>b.onclick=()=>{H.tab=b.dataset.t;$$(".panel-tabs button").forEach(x=>x.classList.toggle("on",x===b));renderPanel();});
   renderPanel(); updHunt();
-  coach(m.mod==="ui"
-    ?"Design critique. Look at the screen like a design lead in a crit: hierarchy, grouping, type, colour, target sizes, states. <b>Click each design flaw</b> and name the principle it breaks. The cheat sheet lists all 16 principles."
-    :m.mod==="heur"
-    ?"Expert review mode. Move the 🔍 lens over the screen and <b>click whatever you'd log as a finding</b>. Then pick the heuristic. In advanced levels some issues fit two heuristics, and either defensible answer scores. Misclicks lower your accuracy, so be deliberate."
-    :"Accessibility audit. Grey monospace notes are <b>DevTools hints</b> (what you'd see in the code). Click each barrier and map it to the WCAG success criterion it fails.",
-    "hunt-"+m.mod);
+  coach(M.coach,"hunt-"+m.mod);
 };
 function renderPanel(){
   const p=$("#hpanel"); if(!p) return;
@@ -66,7 +61,7 @@ function classify(id,el){
   const opts=shuffle([iss.a,...shuffle(pool).slice(0,3)]);
   let tries=0;
   const sc=modal(`<span class="pill">🔎 Finding logged</span><h2 style="margin-top:10px">${esc(H.M.catLabel)}</h2>
-    <p class="muted sm" style="margin:0">Pick the <b>primary</b> ${H.m.mod==="a11y"?"criterion":H.m.mod==="ui"?"principle":"cause"}. Two attempts.</p>
+    <p class="muted sm" style="margin:0">Pick the <b>primary</b> ${H.M.noun}. Two attempts.</p>
     <div class="catgrid">${opts.map(k=>`<button class="cat" data-k="${k}"><span class="ce">${HICON[k]||"•"}</span><b>${esc(cats[k].n)}</b><span class="d">${esc(cats[k].d)}</span></button>`).join("")}</div>
     <div id="mfb"></div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn plain" id="mclose">Cancel</button></div>`,{wide:true});
   sc.querySelector("#mclose").onclick=()=>sc.close();

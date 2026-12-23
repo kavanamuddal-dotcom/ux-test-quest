@@ -50,7 +50,7 @@ function onboarding(step=0){
     <div class="feat">
      <div class="card"><div class="e">🔍</div><b>Expert reviews</b><p class="sm muted" style="margin:4px 0 0">Inspect real-looking screens; classify issues by heuristic or WCAG criterion.</p></div>
      <div class="card"><div class="e">🎥</div><b>Live observation</b><p class="sm muted" style="margin:4px 0 0">Watch participants think aloud and flag problems as they happen.</p></div>
-     <div class="card"><div class="e">🎨</div><b>UI design</b><p class="sm muted" style="margin:4px 0 0">Critique hierarchy, Gestalt, type and colour; apply the laws of UX.</p></div>
+     <div class="card"><div class="e">🎨</div><b>UI & Figma</b><p class="sm muted" style="margin:4px 0 0">Laws of UX, Material & Apple rules, responsive design, Figma basics.</p></div>
      <div class="card"><div class="e">🧪</div><b>Study design</b><p class="sm muted" style="margin:4px 0 0">Make the calls stakeholders will challenge: samples, methods, ethics.</p></div>
      <div class="card"><div class="e">📊</div><b>Stats lab</b><p class="sm muted" style="margin:4px 0 0">Confidence intervals, SUS, A/B pitfalls: numbers that survive scrutiny.</p></div>
     </div>${dots}<div class="row center"><button class="btn plain" onclick="onboarding(0)">← Back</button><button class="btn lg" onclick="onboarding(2)" autofocus>Next →</button></div></div>`;
@@ -187,7 +187,7 @@ let HB="heur";
 VIEWS.handbook=function(tab){
   if(typeof tab==="string") HB=tab;
   setBar("Handbook");
-  const T={heur:"🔍 Heuristics",ui:"🎨 UI design",a11y:"♿ WCAG 2.2",design:"🧪 Study design",session:"🎙️ Facilitation",stats:"📊 Severity & stats"};
+  const T={heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",a11y:"♿ WCAG 2.2",design:"🧪 Study design",session:"🎙️ Facilitation",stats:"📊 Severity & stats"};
   const card=(e,t,b)=>`<div class="card"><div class="hcard-h"><span class="e">${e}</span><h3 style="margin:0">${t}</h3></div>${b}</div>`;
   let c="";
   if(HB==="heur") c=Object.entries(HEUR).map(([k,v])=>card(HICON[k],`${k} · ${esc(v.n)}`,`<p class="muted" style="margin:0">${esc(v.d)}</p>`)).join("")+
@@ -195,6 +195,10 @@ VIEWS.handbook=function(tab){
   if(HB==="ui") c=card("🗺️","How to critique a UI","<p class='muted' style='margin:0'>Structure crits like findings: <b>observation → principle → user impact → recommendation</b>. Separate taste from evidence, and validate contentious calls with a quick test (5-second, first-click or preference test with reasons).</p>")+
      UI_HANDBOOK.map(b=>card(b.e,esc(b.t),`<dl>${b.dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`)).join("")+
      Object.entries(UIC).map(([k,v])=>card(HICON[k],esc(v.n),`<p class="muted" style="margin:0">${esc(v.d)}</p><p class="sm" style="margin:8px 0 0"><b>🔬 How to test it:</b> ${esc(v.t)}</p>`)).join("");
+  if(HB==="platforms") c=PLATFORM_HANDBOOK.map(b=>card(b.e,esc(b.t),`<dl>${b.dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`)).join("")+
+     Object.entries(RSP).map(([k,v])=>card(HICON[k],esc(v.n),`<p class="muted" style="margin:0">${esc(v.d)}</p><p class="sm" style="margin:8px 0 0"><b>🔬 How to test it:</b> ${esc(v.t)}</p>`)).join("");
+  if(HB==="figma") c=FIGMA_HANDBOOK.map(b=>card(b.e,esc(b.t),`<dl>${b.dl.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`)).join("")+
+     Object.entries(FIG).map(([k,v])=>card(HICON[k],esc(v.n),`<p class="muted" style="margin:0">${esc(v.d)}</p><p class="sm" style="margin:8px 0 0"><b>🔬 What to check:</b> ${esc(v.t)}</p>`)).join("");
   if(HB==="a11y") c=card("🧭","POUR",`<dl><dt>Perceivable</dt><dd>Alt text, captions, contrast, not colour-only.</dd><dt>Operable</dt><dd>Keyboard, enough time, focus visible and not obscured, no drag-only.</dd><dt>Understandable</dt><dd>Clear errors, consistent help, no redundant entry, accessible auth.</dd><dt>Robust</dt><dd>Semantic markup, name/role/value, status messages.</dd></dl>`)+
      Object.entries(A11Y).map(([k,v])=>card(HICON[k],esc(v.n),`<p class="muted" style="margin:0">${esc(v.d)}</p>`)).join("")+
      card("🧰","Audit toolkit",`<dl><dt>Keyboard pass</dt><dd>Tab / Shift+Tab / Enter / Space / Esc / arrows through every flow. Watch focus order and visibility.</dd><dt>Screen readers</dt><dd>VoiceOver (⌘F5) + Safari, NVDA + Firefox/Chrome. Test headings, landmarks, forms and live regions.</dd><dt>Zoom & reflow</dt><dd>200% text, 400% zoom at 1280px, which should reflow at 320 CSS px.</dd><dt>Automated</dt><dd>axe / Lighthouse catch ~30–40%. Manual testing is mandatory.</dd></dl>`);
@@ -329,7 +333,7 @@ VIEWS.certificate=function(){
   const avg=Math.round(MISSIONS.reduce((a,m)=>a+(S.best[m.id]||0),0)/MISSIONS.length);
   main().innerHTML=`<div class="cert"><div class="seal">🎓</div><div class="xs muted" style="letter-spacing:.22em;text-transform:uppercase;font-weight:700">Certificate of proficiency</div>
    <div class="nm">${esc(S.name||"UX Researcher")}</div>
-   <p style="max-width:560px;margin:0 auto 6px">has demonstrated practitioner-level proficiency in <b>UX testing</b> through <b>UX Test Quest</b>: expert heuristic review, UI design critique and the laws of UX, WCAG 2.2 auditing, study design, facilitation, live observation, severity rating and usability statistics.</p>
+   <p style="max-width:560px;margin:0 auto 6px">has demonstrated practitioner-level proficiency in <b>UX testing</b> through <b>UX Test Quest</b>: expert heuristic review, UI design critique, Material and Apple platform guidelines, responsive design, Figma fundamentals, WCAG 2.2 auditing, study design, facilitation, live observation, severity rating and usability statistics.</p>
    <div class="grid g3" style="max-width:560px;margin:22px auto"><div class="stat" style="justify-content:center"><div><b>${S.best.exam}%</b><span>Final exam</span></div></div><div class="stat" style="justify-content:center"><div><b>${avg}%</b><span>Avg. across missions</span></div></div><div class="stat" style="justify-content:center"><div><b>${esc(rank().name)}</b><span>Rank</span></div></div></div>
    <p class="sm muted">${new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})} · Signed, Maya, Principal UX Researcher, Northwind Labs</p></div>
    <div class="row center noprint"><button class="btn" onclick="window.print()">🖨 Print / save as PDF</button><button class="btn plain" onclick="go('dashboard')">Back to dashboard</button></div>`;

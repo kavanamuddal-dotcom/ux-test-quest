@@ -11,12 +11,9 @@ Your progress is stored only in your own browser (IndexedDB). Use Profile → *E
 
 After your first visit the whole game is cached by a service worker (`sw.js`), so it keeps working with no internet: missions, the Handbook, diagrams, glossary and your saved progress (IndexedDB). In Chrome or Edge, click **Install** in the address bar (on iPhone: Share › Add to Home Screen) to use it like a native app. When you're online, the latest version is fetched automatically.
 
-## ✨ UX Mentor (Claude, optional)
+## ✨ UX Mentor (built-in, offline)
 
-Click **✨ Ask mentor** (bottom right), **✨ Ask** on any note section, **✨ Why was I wrong?** after a missed quiz question, or the mentor button in a glossary pop-up.
-
-- **Online, with your own Anthropic API key** (⚙️ in the mentor panel): answers come from Claude (Opus 5.5 by default; Sonnet 5.5 / Haiku 5.5 selectable), streamed, with the current note or quiz question as context. The key is stored only in your browser's localStorage and sent only to `api.anthropic.com`; usage is billed to your Anthropic account, so set a spend limit in the Claude Console.
-- **Offline, or without a key:** the built-in offline tutor answers from the Handbook notes and glossary (definitions plus the most relevant sections, with links).
+Click **✨ Ask mentor** (bottom right), **✨ Ask** on any note section, or **✨ Why was I wrong?** after a missed quiz question. The mentor answers from the Handbook notes and glossary (definitions plus the most relevant sections, with links). It runs entirely in your browser: no API key, no external service, and it works offline.
 
 ## Deployment
 Every push to `main` runs the **Check & deploy** GitHub Actions workflow (`.github/workflows/deploy.yml`). It syntax-checks the JavaScript, verifies every referenced asset exists, and smoke-tests that all missions point at real content. Only if those pass does it publish the game files to GitHub Pages. Pull requests run the checks without deploying.
@@ -58,7 +55,7 @@ js/notes.js         Handbook study notes
 js/content-ux.js    UX research methods + end-to-end UX process notes, missions, chapter
 js/diagrams.js      interactive 3D / glass diagrams embedded in the notes
 js/glossary.js      glossary terms, auto-linking, meaning popover, Glossary tab
-js/ai.js            UX Mentor: Claude (your key, streaming) + offline tutor
+js/ai.js            UX Mentor: built-in tutor over the notes + glossary (offline)
 sw.js               service worker for offline play; manifest.webmanifest + icons for install
 js/content-testing.js  competitive analysis, SWOT/TOWS/PESTLE, Kano/MaxDiff, co-design; Types of testing topic (A/B, MVT, bandits, guerrilla, Wizard of Oz, fake-door, beta, benchmark, eye tracking, UX vs QA vs UAT), 2 missions, 4 diagrams
 js/content-figma.js Figma essentials chapter; wires extra missions, badges, exam recipe

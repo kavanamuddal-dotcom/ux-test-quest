@@ -362,6 +362,19 @@ details.rv p{margin:8px 0 0;color:var(--muted)}
 .cert .nm{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:8px 0;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .seal{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#ffd76a,#f5a300);box-shadow:0 6px 20px rgba(245,163,0,.4)}
 
+/* design duels (fixed light colours: they depict real UIs) */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dv{background:#fff;color:#222;border:1px solid #d9dce5;border-radius:10px;padding:12px;font:12px/1.45 Arial,Helvetica,sans-serif;min-width:0}
+.dv p{margin:4px 0 10px}
+.dv .dl{display:table;font:800 11px system-ui;color:#fff;background:#5b4cf0;border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.dv .dr{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.dv .db{padding:6px 10px;border-radius:6px;color:#fff;font-weight:700;font-size:11px}
+.dv .lb{font-size:11px;color:#555;margin:6px 0 3px}
+.dv .in{height:22px;border:1px solid #bbb;border-radius:4px;background:#fff}
+.dv .dt{width:100%;border-collapse:collapse;font-size:11px}
+.dv .dt th,.dv .dt td{padding:3px 4px;border-bottom:1px solid #eee;text-align:center}
+@media (max-width:520px){.duel{grid-template-columns:1fr}}
+
 /* history table */
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2)}

@@ -13,11 +13,11 @@ function huntQ(mod){
   const ids=Object.keys(L.issues), iss=L.issues[ids[Math.random()*ids.length|0]], cats=HUNTS[mod].cats;
   const pool=Object.keys(cats).filter(k=>k!==iss.a&&!(iss.alt||[]).includes(k));
   const keys=shuffle([iss.a,...shuffle(pool).slice(0,3)]);
-  return {type:"mc",src:mod,q:`${mod==="heur"?"Which heuristic is primarily violated?":"Which WCAG criterion fails?"}`,ctx:`<b>${esc(L.name)}</b>: ${esc(iss.t)}.`,opts:keys.map(k=>cats[k].n),a:keys.indexOf(iss.a),x:esc(iss.x)};
+  return {type:"mc",src:mod,q:({heur:"Which heuristic is primarily violated?",a11y:"Which WCAG criterion fails?",ui:"Which UI design principle is broken?"})[mod],ctx:`<b>${esc(L.name)}</b>: ${esc(iss.t)}.`,opts:keys.map(k=>cats[k].n),a:keys.indexOf(iss.a),x:esc(iss.x)};
 }
 function buildExam(){
   const pick=(k,n)=>shuffle(QUIZZES[k].qs).slice(0,n).map(q=>prepQ(q,k));
-  return shuffle([huntQ("heur"),huntQ("heur"),huntQ("a11y"),...pick("studio",3),...pick("critique",2),...pick("facil",2),...pick("triage",2),...pick("stats",3)]);
+  return shuffle([huntQ("heur"),huntQ("heur"),huntQ("a11y"),huntQ("ui"),...pick("laws",2),...pick("studio",2),...pick("critique",2),...pick("facil",2),...pick("triage",2),...pick("stats",2)]);
 }
 VIEWS.quiz=function(m){
   const exam=m.mod==="exam";
@@ -26,10 +26,10 @@ VIEWS.quiz=function(m){
   Q={m,D,qs,i:0,pts:0,max:qs.length*10,log:[],life:exam?1:2,exam};
   exitGuard="Leave this mission? Progress in this run will be lost.";
   showQ();
-  coach(exam?"Final exam: 15 mixed questions across every chapter. You need <b>70%</b> to earn your certificate. Only one 50/50 this time. Good luck!"
+  coach(Q.m.mod==="duel"?"Design duels: compare variant <b>A</b> and <b>B</b>, then pick the answer with the right winner <i>and</i> the right reason. Stakeholders will ask you why, so principles beat taste.":exam?"Final exam: 16 mixed questions across every chapter. You need <b>70%</b> to earn your certificate. Only one 50/50 this time. Good luck!"
    :m.mod==="triage"?"Rate each finding 0–4. Weigh <b>frequency × impact × persistence</b>, plus business risk. One level off still earns partial credit. Keys <span class='kbd'>0</span>–<span class='kbd'>4</span> work too."
    :"Scenario challenge. These are judgment calls you'll face on real projects. Use keys <span class='kbd'>A</span>–<span class='kbd'>D</span> to answer and <span class='kbd'>Enter</span> for next. Every answer comes with the reasoning.",
-   exam?"exam":m.mod==="triage"?"quiz-scale":"quiz");
+   exam?"exam":m.mod==="triage"?"quiz-scale":m.mod==="duel"?"quiz-duel":"quiz");
 };
 function showQ(){
   const q=Q.qs[Q.i],D=Q.D,c=CHAPTERS[Q.m.ch];
@@ -38,7 +38,7 @@ function showQ(){
   if(q.type==="mc") body=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
   else if(q.type==="scale") body=`<div class="scale">${SEV.map(([n,l])=>`<button class="opt sev${n}" data-i="${n}"><b>${n}</b><span>${l}</span></button>`).join("")}</div>`;
   else body=`<div class="numin"><input id="numv" type="number" step="any" inputmode="decimal" placeholder="Your answer" aria-label="Your answer">${q.unit?`<b style="font-size:18px">${esc(q.unit)}</b>`:""}<button class="btn" id="numgo">Check</button><span class="xs muted">Tolerance ±${q.tol}</span></div>`;
-  const lbl=q.type==="scale"?"Rate the severity":q.type==="num"?"Calculate":Q.exam?`Exam · ${({heur:"Heuristics",a11y:"Accessibility",studio:"Study design",critique:"Plan critique",facil:"Facilitation",triage:"Severity",stats:"Stats"})[q.src]||""}`:"Scenario";
+  const lbl=Q.m.mod==="duel"?"Design duel":q.type==="scale"?"Rate the severity":q.type==="num"?"Calculate":Q.exam?`Exam · ${({heur:"Heuristics",a11y:"Accessibility",studio:"Study design",critique:"Plan critique",facil:"Facilitation",triage:"Severity",stats:"Stats",ui:"UI design",laws:"Laws of UX",duel:"Design duel"})[q.src]||""}`:"Scenario";
   main().innerHTML=`<div class="qwrap">
    <div class="row between" style="margin:4px 0 14px"><div class="pips" id="qpips">${Q.qs.map((_,i)=>{const l=Q.log[i];return `<i class="${l?(l.ok?"ok":l.part?"part":"bad"):i===Q.i?"cur":""}"></i>`;}).join("")}</div>
     ${q.type==="mc"?`<button class="btn plain" id="ll" ${Q.life?"":"disabled"}>🎲 50/50 <span class="xs muted">(${Q.life} left)</span></button>`:""}</div>

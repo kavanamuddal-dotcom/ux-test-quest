@@ -183,10 +183,9 @@ VIEWS.achievements=function(){
 };
 
 /* ---------- HANDBOOK ---------- */
-let HB="heur";
-VIEWS.handbook=function(tab){
-  if(typeof tab==="string") HB=tab;
-  setBar("Handbook");
+let HB="foundations", HBMODE="notes", HBQ="";
+const HB_LABEL={foundations:"🧭 Foundations",heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",design:"🧪 Study design",session:"🎙️ Facilitation",a11y:"♿ WCAG 2.2",stats:"📊 Severity & stats"};
+function refCards(HB){
   const T={heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",a11y:"♿ WCAG 2.2",design:"🧪 Study design",session:"🎙️ Facilitation",stats:"📊 Severity & stats"};
   const card=(e,t,b)=>`<div class="card"><div class="hcard-h"><span class="e">${e}</span><h3 style="margin:0">${t}</h3></div>${b}</div>`;
   let c="";
@@ -210,8 +209,66 @@ VIEWS.handbook=function(tab){
      card("📏","Small-sample formulas",`<dl><dt>Adjusted-Wald (completion)</dt><dd>p̂ = (x+2)/(n+4); CI = p̂ ± 1.96·√(p̂(1−p̂)/(n+4))</dd><dt>Mean CI (SUS, SEQ)</dt><dd>x̄ ± t·SD/√n</dd><dt>Task time</dt><dd>Geometric mean: exp(mean(ln t)); log-transform for CIs</dd><dt>Sample for MoE</dt><dd>n ≈ z²·p(1−p)/E²</dd><dt>Problem discovery</dt><dd>1 − (1 − p)ⁿ</dd></dl>`)+
      card("🧮","SUS",`<dl><dt>Scoring</dt><dd>Odd: r−1 · Even: 5−r · Sum × 2.5</dd><dt>Benchmarks</dt><dd>68 ≈ 50th percentile · 80.3 ≈ 90th (A−) · &lt;51 ≈ bottom 15%</dd><dt>Short form</dt><dd>UMUX-Lite (2 items) maps onto the SUS scale.</dd></dl>`)+
      card("🧪","A/B hygiene",`<dl><dt>Pre-register</dt><dd>Primary metric, MDE, sample size, duration (full weekly cycles).</dd><dt>No peeking</dt><dd>Or use sequential methods.</dd><dt>SRM check</dt><dd>χ² on the allocation before you read results.</dd><dt>Novelty effects</dt><dd>Watch effects decay over time.</dd><dt>Report</dt><dd>Absolute and relative lift with CIs.</dd></dl>`);
-  main().innerHTML=`<p class="muted" style="margin:6px 0 0">Your field reference. Everything the missions test is explained here.</p>
-   <div class="tabs" role="tablist">${Object.entries(T).map(([k,v])=>`<button role="tab" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="VIEWS.handbook('${k}')">${v}</button>`).join("")}</div><div class="hb">${c}</div>`;
+  return c;
+};
+
+
+function noteSections(){ return NOTE_ORDER.flatMap(k=>NOTES[k].sections.map(s=>({...s,topic:k}))); }
+function noteHTML(s,showTopic){
+  const done=!!S.studied[s.id], li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  const goes=(s.go||[]).map(id=>{const m=mById(id); return m?`<button class="chip" onclick="openMission('${id}')">${missionIcon(m)} ${esc(missionTitle(m))}</button>`:"";}).join("");
+  return `<article class="note ${done?"done":""}" id="n-${s.id}">
+   <header class="note-h"><div>${showTopic?`<div class="pill sm">${HB_LABEL[s.topic]}</div>`:""}<h2>${s.t}</h2></div>
+    <label class="studied noprint"><input type="checkbox" ${done?"checked":""} onchange="markStudied('${s.id}',this.checked)"> Studied</label></header>
+   <div class="note-o">${s.o}</div>
+   ${s.k?`<h4>🔑 Key points</h4><ul class="keys">${li(s.k)}</ul>`:""}
+   ${s.ex?`<div class="nbox ex"><b>💡 Example</b><p>${s.ex}</p></div>`:""}
+   ${s.m?`<div class="nbox mis"><b>⚠️ Common mistakes</b><ul>${li(s.m)}</ul></div>`:""}
+   ${s.tip?`<div class="nbox tip"><b>🎯 Tester's tip</b><p>${s.tip}</p></div>`:""}
+   ${goes?`<div class="note-go noprint"><span class="muted sm">Practise:</span> ${goes}</div>`:""}
+   <details class="mynote noprint" ${S.mynotes[s.id]?"open":""}><summary>📝 My notes${S.mynotes[s.id]?" ·  saved":""}</summary>
+    <textarea rows="3" placeholder="Write your own notes, examples from your work, questions…" oninput="saveMyNote('${s.id}',this.value)">${esc(S.mynotes[s.id]||"")}</textarea></details>
+  </article>`;
+}
+let _noteT;
+function saveMyNote(id,v){ clearTimeout(_noteT); _noteT=setTimeout(()=>{ if(v.trim()) S.mynotes[id]=v; else delete S.mynotes[id]; save(); },300); }
+function markStudied(id,on){
+  if(on) S.studied[id]=Date.now(); else delete S.studied[id]; save();
+  const el=document.getElementById("n-"+id); if(el) el.classList.toggle("done",on);
+  if(on) beep("soft");
+  hbProgress();
+  const all=noteSections(); if(on&&all.every(s=>S.studied[s.id])){ confetti(); toast("📘 You've studied every note in the Handbook!"); }
+}
+function hbProgress(){
+  const all=noteSections(), n=all.filter(s=>S.studied[s.id]).length, el=document.getElementById("hbprog");
+  if(el) el.innerHTML=`<div class="nbar"><i style="width:${n/all.length*100}%"></i></div><span class="sm muted">${n}/${all.length} studied</span>`;
+  document.querySelectorAll(".toc a[data-id]").forEach(a=>a.classList.toggle("done",!!S.studied[a.dataset.id]));
+  document.querySelectorAll(".tab[data-t]").forEach(b=>{const t=b.dataset.t,secs=NOTES[t].sections,d=secs.filter(s=>S.studied[s.id]).length;b.querySelector(".tcount").textContent=d===secs.length?"✓":`${d}/${secs.length}`;});
+}
+function hbSearch(v){ HBQ=v; clearTimeout(_noteT); _noteT=setTimeout(()=>{ renderHB(); const i=document.getElementById("hbq"); i.focus(); i.setSelectionRange(v.length,v.length); },200); }
+function renderHB(){
+  const strip=h=>h.replace(/<[^>]+>/g,"");
+  let body="";
+  if(HBQ.trim().length>1){
+    const q=HBQ.trim().toLowerCase();
+    const hits=noteSections().filter(s=>strip([s.t,s.o,...(s.k||[]),s.ex||"",...(s.m||[]),s.tip||"",S.mynotes[s.id]||""].join(" ")).toLowerCase().includes(q));
+    body=`<p class="muted">${hits.length} section${hits.length===1?"":"s"} match “${esc(HBQ)}”</p>`+(hits.map(s=>noteHTML(s,true)).join("")||`<div class="card muted">No notes match. Try a shorter term, e.g. “contrast”, “auto layout”, “SUS”.</div>`);
+  } else {
+    const N=NOTES[HB];
+    const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map(k=>`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)">${HB_LABEL[k]} <span class="tcount"></span></button>`).join("")}</div>`;
+    const hasRef=HB!=="foundations";
+    const modes=`<div class="seg noprint"><button class="${HBMODE==="notes"?"on":""}" onclick="HBMODE='notes';renderHB()">📘 Study notes</button>${hasRef?`<button class="${HBMODE==="ref"?"on":""}" onclick="HBMODE='ref';renderHB()">⚡ Quick reference</button>`:""}</div>`;
+    if(HBMODE==="ref"&&hasRef) body=tabs+modes+`<div class="hb">${refCards(HB)}</div>`;
+    else body=tabs+modes+`<div class="notes-wrap"><nav class="toc noprint"><b>${N.icon} ${N.title}</b>${N.sections.map((s,i)=>`<a href="#n-${s.id}" data-id="${s.id}" onclick="event.preventDefault();document.getElementById('n-${s.id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.t}</a>`).join("")}</nav>
+      <div class="notes"><div class="card note-intro"><h2 style="margin:0 0 4px">${N.icon} ${N.title}</h2><p class="muted" style="margin:0">${N.intro}</p></div>${N.sections.map(s=>noteHTML(s)).join("")}</div></div>`;
+  }
+  main().innerHTML=`<div class="hb-top noprint"><input id="hbq" class="hbq" type="search" placeholder="🔎 Search all notes (e.g. contrast, auto layout, SUS, sample size)…" value="${esc(HBQ)}" oninput="hbSearch(this.value)">
+    <div id="hbprog" class="hbprog"></div><button class="btn plain sm" onclick="window.print()">🖨️ Print / PDF</button></div>${body}`;
+  hbProgress();
+}
+VIEWS.handbook=function(tab){
+  if(typeof tab==="string"){ if(NOTES[tab]){HB=tab;HBMODE="notes";} HBQ=""; }
+  setBar("Handbook"); renderHB();
 };
 
 /* ---------- PROFILE ---------- */

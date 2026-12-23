@@ -30,7 +30,7 @@ You don't need to install anything. Progress is saved in your browser (localStor
 | 7 · Analysis & Stats | Severity Triage · Stats Lab (adjusted-Wald CIs, geometric means, SRM, peeking, SUS percentiles) |
 | 8 · Certification | 17-question mixed exam. Score 70% to unlock a printable certificate |
 
-There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 20 badges, a skill radar, a mentor character (Maya), and a handbook (heuristics, **UI design concepts**, **Material & Apple platform rules + responsive design**, **Figma**, WCAG 2.2, study design, facilitation, stats) with formulas and checklists.
+There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 20 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 55 sections across 9 topics (foundations, heuristics, UI design, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
 
 **Keys:** A–D to answer · 0–4 for severity · Enter for next · Space to flag in the Observation Room · P to pause · Esc to close dialogs.
 
@@ -42,6 +42,7 @@ js/data.js          heuristics, WCAG criteria, base review levels
 js/content-pro.js   practitioner content: advanced levels, quizzes, sessions, missions
 js/content-ui.js    UI design concepts: critiques, design duels, laws of UX, handbook cards
 js/content-platform.js  Material 3 / Apple HIG, responsive audit + lab, handbook cards
+js/notes.js         Handbook study notes (9 topics, 55 sections)
 js/content-figma.js Figma essentials chapter; wires extra missions, badges, exam recipe
 js/db.js            browser database (IndexedDB, localStorage fallback), backup export/import
 js/engine.js        state, XP, badges, sound, effects

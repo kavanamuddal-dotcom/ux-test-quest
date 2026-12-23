@@ -409,7 +409,40 @@ details.rv p{margin:8px 0 0;color:var(--muted)}
   .stage{padding:16px 8px}
   .bar .chip.hide-sm{display:none}
 }
-@media print{.side,.bar,.noprint{display:none!important}.shell{display:block}body{background:#fff}}
+/* handbook study notes */
+.hb-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.hbq{flex:1 1 320px;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);font:inherit}
+.hbprog{display:flex;gap:10px;align-items:center;flex:0 1 260px}
+.tab .tcount{font-size:11px;font-weight:700;opacity:.65;margin-left:2px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3px;margin-bottom:16px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accent);color:#fff}
+.notes-wrap{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:start}
+.toc{position:sticky;top:76px;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;font-size:13px;max-height:calc(100vh - 100px);overflow:auto}
+.toc b{margin-bottom:6px}.toc a{color:var(--muted);text-decoration:none;padding:5px 8px;border-radius:7px}
+.toc a:hover{background:var(--bg);color:var(--text)}.toc a.done::after{content:" ✓";color:var(--good);font-weight:700}
+.notes{display:flex;flex-direction:column;gap:16px;min-width:0}
+.note{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px 22px;scroll-margin-top:80px;border-left:4px solid var(--border)}
+.note.done{border-left-color:var(--good)}
+.note-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.note-h h2{margin:2px 0 8px;font-size:19px}
+.studied{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;cursor:pointer}
+.studied input{width:17px;height:17px;accent-color:var(--good)}
+.note-o p{margin:0 0 8px;line-height:1.6}
+.note h4{margin:14px 0 6px;font-size:14px}
+.note ul{margin:0;padding-left:20px;line-height:1.6}.note li{margin:3px 0}
+.nbox{border-radius:12px;padding:10px 14px;margin-top:12px;font-size:14px;line-height:1.55}
+.nbox p{margin:4px 0 0}.nbox ul{margin-top:4px}
+.nbox.ex{background:var(--accent-soft)}
+.nbox.mis{background:var(--warn-soft)}
+.nbox.tip{background:var(--good-soft)}
+.note-go{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
+.chip{border:1px solid var(--border);background:var(--bg);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:600;color:var(--text)}
+.chip:hover{border-color:var(--accent)}
+.mynote{margin-top:12px}.mynote summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)}
+.mynote textarea{width:100%;margin-top:8px;border:1px solid var(--border);border-radius:10px;padding:10px;font:inherit;font-size:14px;background:var(--bg);color:var(--text);resize:vertical}
+@media(max-width:900px){.notes-wrap{grid-template-columns:1fr}.toc{position:static;max-height:none}}
+@media print{.side,.bar,.noprint,.tabs,.seg{display:none!important}.shell{display:block}body{background:#fff}.notes-wrap{display:block}.note{break-inside:avoid;border:1px solid #ccc;margin-bottom:10px}}
 
 /* ============ MOCK APPS (intentionally flawed; fixed colours) ============ */
 .mk{background:#fff;color:#222;width:100%;max-width:520px;border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.18);font:14px/1.45 Arial,Helvetica,sans-serif;overflow:visible;user-select:none;position:relative}
@@ -436,3 +469,4 @@ details.rv p{margin:8px 0 0;color:var(--muted)}
 .mk-tab.on{color:#fff;border-bottom-color:#1ed760}
 .mk-pl{background:#282828;border-radius:8px;padding:10px;font-size:12px;display:flex;flex-direction:column;gap:6px}
 .mk-pl i{display:block;height:50px;border-radius:6px}
+.nbar{flex:1;height:8px;border-radius:99px;background:var(--surface-3);overflow:hidden}.nbar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--accent));border-radius:99px;transition:width .4s}

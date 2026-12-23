@@ -8,7 +8,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 const KEY="uxtestquest.v2";
-const DEF={name:"",avatar:"🧑🏽‍💻",xp:0,best:{},badges:[],streak:0,bestStreak:0,sound:true,answered:0,correct:0,onboarded:false,coach:true,free:false,seen:{},last:null,plays:0};
+const DEF={name:"",avatar:"🧑🏽‍💻",xp:0,best:{},badges:[],streak:0,bestStreak:0,sound:true,answered:0,correct:0,onboarded:false,coach:true,free:false,seen:{},last:null,plays:0,studied:{},mynotes:{}};
 let S=JSON.parse(JSON.stringify(DEF));
 /* State lives in the browser database (see db.js). loadState() runs once at boot. */
 function loadState(st){ S=Object.assign(JSON.parse(JSON.stringify(DEF)),st||{}); }

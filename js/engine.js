@@ -113,6 +113,8 @@ function recordBest(id,pct,details={}){
   if(d("resp:0")&&(S.best.responsive||0)>=80) award("resp");
   if(d("figma:0")&&(S.best.figmaq||0)>=80) award("figma");
   if((S.best.methods||0)>=80) award("methods");
+  if((S.best.testing||0)>=80) award("testing");
+  if((S.best.strategy||0)>=80) award("strategy");
   if(d("ethics:0")&&(S.best.uxproc||0)>=80) award("uxproc");
   if(d("sim:s1")&&d("sim:s2")) award("observer");
   if((S.best.exam||0)>=70) award("grad");

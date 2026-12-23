@@ -704,3 +704,21 @@ details.rv p{margin:8px 0 0;color:var(--muted)}
 .gl-hits{margin:12px 0;padding:12px;border-radius:16px;background:var(--accent-soft)}.gl-hits .gl-grid{margin-top:8px}
 @media print{.term{border:0}.gl-tools{display:none}}
 .gl-tools .hbq{flex:none}
+/* SWOT, positioning map, test picker, traffic split */
+.swotf{width:440px;height:260px}
+.swotg{position:absolute;left:30px;top:34px;display:grid;grid-template-columns:180px 180px;gap:20px;transform-style:preserve-3d}
+.swq{transform-style:preserve-3d;cursor:pointer}.swq .tp b{font-size:14px}.swq.sel .cub .f{border-color:#fde047;box-shadow:0 0 20px #fde047}
+.pmap{overflow:visible}
+.pdot{position:absolute;transform:translate(-50%,50%) translateZ(30px);border:0;background:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:left .6s,bottom .6s,transform .3s}
+.pdot i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--pc) 55%);box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 16px var(--pc)}
+.pdot span{font-size:11px;font-weight:700;white-space:nowrap;background:rgba(0,0,0,.35);padding:1px 7px;border-radius:99px}
+.pdot:hover,.pdot.sel{transform:translate(-50%,50%) translateZ(55px) scale(1.15)}
+.pgap{position:absolute;right:4%;bottom:4%;width:40%;height:40%;border-radius:16px;border:2px dashed #fde047;background:rgba(253,224,71,.12);opacity:0;transition:opacity .4s}
+.pmap.gap .pgap{opacity:1}
+.pmap.gap .pgap{animation:pulse2 1.6s infinite}@keyframes pulse2{50%{background:rgba(253,224,71,.25)}}
+.tpick{width:600px;padding:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.tcard{padding:9px 8px;display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;transition:transform .4s,opacity .4s,box-shadow .4s;min-height:62px}
+.tcard b{font-size:12px}.tcard small{font-size:9.5px;opacity:.75}
+.tcard.dim{opacity:.32}
+.tcard.top{transform:translateZ(calc(48px - var(--r) * 12px));background:linear-gradient(135deg,rgba(253,224,71,.6),rgba(255,255,255,.15));box-shadow:0 0 26px rgba(253,224,71,.55)}
+.abrow{position:absolute;left:30px;right:30px;top:52px;display:flex;justify-content:space-around;transform-style:preserve-3d}

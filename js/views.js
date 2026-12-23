@@ -253,22 +253,24 @@ function renderHB(){
   if(HBQ.trim().length>1){
     const q=HBQ.trim().toLowerCase();
     const hits=noteSections().filter(s=>strip([s.t,s.o,...(s.k||[]),s.ex||"",...(s.m||[]),s.tip||"",S.mynotes[s.id]||""].join(" ")).toLowerCase().includes(q));
-    body=`<p class="muted">${hits.length} section${hits.length===1?"":"s"} match “${esc(HBQ)}”</p>`+(hits.map(s=>noteHTML(s,true)).join("")||`<div class="card muted">No notes match. Try a shorter term, e.g. “contrast”, “auto layout”, “SUS”.</div>`);
+    const gh=GLOSSARY.filter(g=>[g.t,g.f||"",...(g.al||[])].join(" ").toLowerCase().includes(q)).slice(0,6);
+    body=(gh.length?`<div class="gl-hits"><b class="sm">📖 Glossary</b><div class="gl-grid">${gh.map(g=>`<div class="gl-item">${glossEntryHTML(g,1)}</div>`).join("")}</div></div>`:"")+`<p class="muted">${hits.length} section${hits.length===1?"":"s"} match “${esc(HBQ)}”</p>`+(hits.map(s=>noteHTML(s,true)).join("")||`<div class="card muted">No notes match. Try a shorter term, e.g. “contrast”, “auto layout”, “SUS”.</div>`);
   } else {
-    const N=NOTES[HB];
-    const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map(k=>`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)">${HB_LABEL[k]} <span class="tcount"></span></button>`).join("")}</div>`;
-    const hasRef=!["foundations","research","process"].includes(HB);
+    const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map(k=>`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)">${HB_LABEL[k]} <span class="tcount"></span></button>`).join("")}<button role="tab" aria-selected="${HB==="glossary"}" class="tab gtab ${HB==="glossary"?"on":""}" onclick="HB='glossary';renderHB();scrollTo(0,0)">📖 Glossary <span class="tcount">${GLOSSARY.length}</span></button></div>`;
+    if(HB==="glossary") body=tabs+`<div id="glhost">${glossaryHTML()}</div>`; else {
+    const N=NOTES[HB]; const hasRef=!["foundations","research","process"].includes(HB);
     const modes=`<div class="seg noprint"><button class="${HBMODE==="notes"?"on":""}" onclick="HBMODE='notes';renderHB()">📘 Study notes</button>${hasRef?`<button class="${HBMODE==="ref"?"on":""}" onclick="HBMODE='ref';renderHB()">⚡ Quick reference</button>`:""}</div>`;
     if(HBMODE==="ref"&&hasRef) body=tabs+modes+`<div class="hb">${refCards(HB)}</div>`;
     else body=tabs+modes+`<div class="notes-wrap"><nav class="toc noprint"><b>${N.icon} ${N.title}</b>${N.sections.map((s,i)=>`<a href="#n-${s.id}" data-id="${s.id}" onclick="event.preventDefault();document.getElementById('n-${s.id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.t}</a>`).join("")}</nav>
-      <div class="notes"><div class="card note-intro"><h2 style="margin:0 0 4px">${N.icon} ${N.title}</h2><p class="muted" style="margin:0">${N.intro}</p></div>${N.sections.map(s=>noteHTML(s)).join("")}</div></div>`;
-  }
+      <div class="notes"><div class="card note-intro"><h2 style="margin:0 0 4px">${N.icon} ${N.title}</h2><p class="muted" style="margin:0">${N.intro}</p><p class="sm muted" style="margin:8px 0 0">💡 Click any <span class="term" style="pointer-events:none">underlined term</span> for its meaning, or double-click any word to look it up.</p></div>${N.sections.map(s=>noteHTML(s)).join("")}</div></div>`;
+  } }
   main().innerHTML=`<div class="hb-top noprint"><input id="hbq" class="hbq" type="search" placeholder="🔎 Search all notes (e.g. contrast, auto layout, SUS, sample size)…" value="${esc(HBQ)}" oninput="hbSearch(this.value)">
     <div id="hbprog" class="hbprog"></div><button class="btn plain sm" onclick="window.print()">🖨️ Print / PDF</button></div>${body}`;
   hbProgress(); initDiagrams(main());
+  main().querySelectorAll(".notes .note,.hb .card").forEach(n=>glossLinkify(n)); glossLinkifyDefs(main());
 }
 VIEWS.handbook=function(tab){
-  if(typeof tab==="string"){ if(NOTES[tab]){HB=tab;HBMODE="notes";} HBQ=""; }
+  if(typeof tab==="string"){ if(NOTES[tab]||tab==="glossary"){HB=tab;HBMODE="notes";} HBQ=""; }
   setBar("Handbook"); renderHB();
 };
 

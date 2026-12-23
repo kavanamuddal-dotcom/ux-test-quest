@@ -31,7 +31,7 @@ You don't need to install anything. Progress is saved in your browser (localStor
 | 8 · Analysis & Stats | Severity Triage · Stats Lab (adjusted-Wald CIs, geometric means, SRM, peeking, SUS percentiles) |
 | 9 · Certification | 20-question mixed exam. Score 70% to unlock a printable certificate |
 
-There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 22 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 84 sections across 11 topics (foundations, **UX research methods**, **UX design process end to end**, heuristics, UI design, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with **21 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
+There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 22 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 84 sections across 11 topics (foundations, **UX research methods**, **UX design process end to end**, heuristics, UI design, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with a **clickable glossary of 251 terms** (click any underlined term, or double-click any word, for its full form and meaning; plus a 📖 Glossary tab A–Z) and **21 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
 
 **Keys:** A–D to answer · 0–4 for severity · Enter for next · Space to flag in the Observation Room · P to pause · Esc to close dialogs.
 
@@ -46,6 +46,7 @@ js/content-platform.js  Material 3 / Apple HIG, responsive audit + lab, handbook
 js/notes.js         Handbook study notes
 js/content-ux.js    UX research methods + end-to-end UX process notes, missions, chapter
 js/diagrams.js      interactive 3D / glass diagrams embedded in the notes
+js/glossary.js      glossary terms, auto-linking, meaning popover, Glossary tab
 js/content-figma.js Figma essentials chapter; wires extra missions, badges, exam recipe
 js/db.js            browser database (IndexedDB, localStorage fallback), backup export/import
 js/engine.js        state, XP, badges, sound, effects

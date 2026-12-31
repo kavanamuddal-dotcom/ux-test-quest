@@ -800,3 +800,30 @@ details.rv p{margin:8px 0 0;color:var(--muted)}
 .hbnav .hbn-next{text-align:right;align-items:flex-end;margin-left:auto;background:var(--accent-soft)}
 .hbnav small{color:var(--muted);font-size:12px;font-weight:700}.hbnav b{font-size:15px}
 .hbn-end{align-self:center;color:var(--muted);font-weight:700}
+/* Cognitive psychology diagrams */
+.attn{position:relative;width:min(560px,94%);margin:0 auto;padding:16px;color:#fff}
+.at-msg{border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:700;font-size:13px;background:linear-gradient(90deg,#f472b6,#fbbf24);color:#3b0764;transition:all .4s}
+.at-row{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.at-card,.at-side{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.at-card small,.at-side small{opacity:.8}
+.at-inline,.at-sidemsg{display:none;margin-top:6px;font-size:13px;font-weight:700;color:#fde68a}
+.attn[data-p="inline"] .at-msg,.attn[data-p="side"] .at-msg{display:none}
+.attn[data-p="inline"] .at-inline{display:block}.attn[data-p="side"] .at-sidemsg{display:block}
+.attn[data-p="inline"] .at-card{box-shadow:0 0 0 2px #fde047,0 0 24px rgba(253,224,71,.5)}
+.at-eye{position:absolute;left:34%;top:58%;width:110px;height:70px;border-radius:50%;background:radial-gradient(rgba(253,224,71,.45),transparent 70%);pointer-events:none;transform:translate(-50%,-50%)}
+.wm{width:min(560px,94%);margin:0 auto;padding:18px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:12px}
+.wm-str{font:700 28px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;white-space:pre}
+.wm-slots{display:flex;gap:8px}.wm-slots i{width:34px;height:34px;border-radius:9px;border:2px dashed rgba(255,255,255,.4);transition:all .3s}
+.wm-slots i:nth-child(4){margin-right:10px}.wm-slots i.on{background:#34d399;border:2px solid #34d399}.wm-slots i.over{background:#f43f5e;border:2px solid #f43f5e}
+.wm-cap{font-size:12px;opacity:.8}
+.wm-rr{min-height:40px}.wm-in{background:rgba(255,255,255,.95);color:#1e1b4b;border-radius:10px;padding:8px 14px;font-weight:600}.wm-in em{color:#5b4cf0;font-style:normal;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+.wm-pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.wm-pick b{background:rgba(255,255,255,.95);color:#1e1b4b;border-radius:10px;padding:8px 12px;font-family:ui-monospace,monospace}
+.pe{width:min(600px,96%);margin:0 auto;padding:10px 14px;color:#fff}
+.pe-svg{width:100%;height:auto;display:block}
+.pe-mid{stroke:rgba(255,255,255,.35);stroke-dasharray:4 4}
+.pe-t{fill:rgba(255,255,255,.75);font-size:11px;font-weight:700}
+.pe-line{stroke:#fde047;stroke-width:3;transition:all .4s}
+.pe-dots circle{stroke:#fff;stroke-width:2}.pe-dots .pos{fill:#34d399}.pe-dots .neg{fill:#f43f5e}.pe-dots .pk,.pe-dots .end{stroke:#fde047;stroke-width:3}
+.pe-l{fill:#fff;font-size:11px;font-weight:700}
+.pe-score{text-align:center;font-size:13px;margin-top:4px}.pe-score span{margin-left:8px;padding:3px 10px;border-radius:99px;background:rgba(253,224,71,.25)}

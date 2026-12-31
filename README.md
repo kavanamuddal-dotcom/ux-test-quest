@@ -25,21 +25,22 @@ Every push to `main` runs the **Check & deploy** GitHub Actions workflow (`.gith
 You don't need to install anything. Progress is saved in your browser (localStorage).
 
 ## What's inside
-30 missions across 9 chapters on a career map. Missions unlock in order; turn on *Free play* in Profile to skip ahead.
+32 missions across 10 chapters on a career map. Missions unlock in order; turn on *Free play* in Profile to skip ahead.
 
 | Chapter | Missions |
 |---|---|
-| 1 · Expert Review | 4 heuristic reviews, ending with an enterprise admin console where some issues fit two heuristics |
-| 2 · UI Design Concepts | 2 Design Critiques (landing page; analytics dashboard: hierarchy, Gestalt, type, colour, Fitts/Hick, component states, design-system drift) · Design Duels (pick the better variant *and* the principle) · Laws of UX (Fitts, Hick, Jakob, Tesler, Doherty, Postel, peak-end, Miller misreadings) · **Platform Guidelines** (Material Design 3 vs Apple HIG) · **Responsive Audit** of a mobile product page · **Responsive Design Lab** (breakpoints, container queries, fluid type, reflow) |
-| 3 · Figma Essentials | **Figma Fundamentals** (frames, Auto Layout, components, variants, variables, prototyping, Dev Mode, design QA) · **Figma File Audit** (detached instances, hard-coded colours, dead-end prototypes) |
-| 4 · UX Design Process | **End-to-End UX** (Double Diamond, HMW, personas, journeys and blueprints, IA, flows, fidelity, microinteractions, content and forms, RICE, HEART, dual-track agile) · **Ethics & Content Audit** of a flight checkout (dark patterns, drip pricing, placeholder labels, error copy) |
-| 5 · Study Design | **Research Methods Lab** (choosing interviews, diaries, card sorts, tree tests, surveys, analytics…) · Study Design Studio (sampling, counterbalancing, triangulation) · Plan Critique (tasks, screeners, findings) |
-| 6 · In the Lab | 2 live **Observation Room** sessions (watch a participant think aloud, flag issues in real time, rate severity) · Facilitation Under Pressure |
-| 7 · Inclusive Design | 3 WCAG audits, including the WCAG 2.2 criteria (focus obscured, dragging, accessible auth, redundant entry) |
-| 8 · Analysis & Stats | Severity Triage · Stats Lab (adjusted-Wald CIs, geometric means, SRM, peeking, SUS percentiles) |
-| 9 · Certification | 23-question mixed exam. Score 70% to unlock a printable certificate |
+| 1 · UX & UI Basics | **UX Basics Check** (UX vs UI vs CX, Garrett's 5 planes, the 5 usability components, Norman's principles) · **UI Patterns Lab** (choosing controls, navigation patterns, icons, feedback and loading states, touch targets) |
+| 2 · Expert Review | 4 heuristic reviews, ending with an enterprise admin console where some issues fit two heuristics |
+| 3 · UI Design Concepts | 2 Design Critiques (landing page; analytics dashboard: hierarchy, Gestalt, type, colour, Fitts/Hick, component states, design-system drift) · Design Duels (pick the better variant *and* the principle) · Laws of UX (Fitts, Hick, Jakob, Tesler, Doherty, Postel, peak-end, Miller misreadings) · **Platform Guidelines** (Material Design 3 vs Apple HIG) · **Responsive Audit** of a mobile product page · **Responsive Design Lab** (breakpoints, container queries, fluid type, reflow) |
+| 4 · Figma Essentials | **Figma Fundamentals** (frames, Auto Layout, components, variants, variables, prototyping, Dev Mode, design QA) · **Figma File Audit** (detached instances, hard-coded colours, dead-end prototypes) |
+| 5 · UX Design Process | **End-to-End UX** (Double Diamond, HMW, personas, journeys and blueprints, IA, flows, fidelity, microinteractions, content and forms, RICE, HEART, dual-track agile) · **Ethics & Content Audit** of a flight checkout (dark patterns, drip pricing, placeholder labels, error copy) |
+| 6 · Study Design | **Research Methods Lab** (choosing interviews, diaries, card sorts, tree tests, surveys, analytics…) · Study Design Studio (sampling, counterbalancing, triangulation) · Plan Critique (tasks, screeners, findings) |
+| 7 · In the Lab | 2 live **Observation Room** sessions (watch a participant think aloud, flag issues in real time, rate severity) · Facilitation Under Pressure |
+| 8 · Inclusive Design | 3 WCAG audits, including the WCAG 2.2 criteria (focus obscured, dragging, accessible auth, redundant entry) |
+| 9 · Analysis & Stats | Severity Triage · Stats Lab (adjusted-Wald CIs, geometric means, SRM, peeking, SUS percentiles) |
+| 10 · Certification | 25-question mixed exam. Score 70% to unlock a printable certificate |
 
-There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 25 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 110 sections across 13 topics (foundations, **UX research methods**, **types of testing**, **UX design process end to end**, heuristics, UI design, **consistency models**, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with a **clickable glossary of 302 terms** (click any underlined term, or double-click any word, for its full form and meaning; plus a 📖 Glossary tab A–Z) and **28 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
+There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 27 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 118 sections across 15 topics, arranged as a learning path in three levels (🌱 Beginner, 🌿 Intermediate, 🌳 Advanced) and numbered in study order (UX basics, UI components & patterns, foundations, **UX research methods**, **types of testing**, **UX design process end to end**, heuristics, UI design, **consistency models**, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with a **clickable glossary of 326 terms** (click any underlined term, or double-click any word, for its full form and meaning; plus a 📖 Glossary tab A–Z) and **36 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
 
 **Keys:** A–D to answer · 0–4 for severity · Enter for next · Space to flag in the Observation Room · P to pause · Esc to close dialogs.
 
@@ -59,6 +60,7 @@ js/ai.js            UX Mentor: built-in tutor over the notes + glossary (offline
 sw.js               service worker for offline play; manifest.webmanifest + icons for install
 js/content-testing.js  competitive analysis, SWOT/TOWS/PESTLE, Kano/MaxDiff, co-design; Types of testing topic (A/B, MVT, bandits, guerrilla, Wizard of Oz, fake-door, beta, benchmark, eye tracking, UX vs QA vs UAT), 2 missions, 4 diagrams
 js/content-consistency.js  Consistency models topic (visual, functional, internal, external, content; Norman's three models; when to break it; audits; design systems), Consistency Lab mission, 3 diagrams
+js/content-beginner.js  Level 1 · Beginner: UX basics and UI components & patterns topics (8 sections with one-line definitions, examples, 8 diagrams), 2 quiz missions in a new first chapter, and CURRICULUM (the Handbook's learning order by level)
 js/content-figma.js Figma essentials chapter; wires extra missions, badges, exam recipe
 js/db.js            browser database (IndexedDB, localStorage fallback), backup export/import
 js/engine.js        state, XP, badges, sound, effects

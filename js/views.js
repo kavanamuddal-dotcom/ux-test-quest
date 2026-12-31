@@ -183,8 +183,8 @@ VIEWS.achievements=function(){
 };
 
 /* ---------- HANDBOOK ---------- */
-let HB="foundations", HBMODE="notes", HBQ="";
-const HB_LABEL={foundations:"🧭 Foundations",research:"🔬 Research methods",testing:"🔀 Testing types",process:"🧩 UX process",heur:"🔍 Heuristics",ui:"🎨 UI design",consistency:"🔁 Consistency",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",design:"🧪 Study design",session:"🎙️ Facilitation",a11y:"♿ WCAG 2.2",stats:"📊 Severity & stats"};
+let HB=NOTE_ORDER[0], HBMODE="notes", HBQ="";
+const HB_LABEL={basics:"🌱 UX basics",patterns:"🧱 UI components & patterns",foundations:"🧭 Foundations",research:"🔬 Research methods",testing:"🔀 Testing types",process:"🧩 UX process",heur:"🔍 Heuristics",ui:"🎨 UI design",consistency:"🔁 Consistency",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",design:"🧪 Study design",session:"🎙️ Facilitation",a11y:"♿ WCAG 2.2",stats:"📊 Severity & stats"};
 function refCards(HB){
   const T={heur:"🔍 Heuristics",ui:"🎨 UI design",platforms:"📐 Platforms & responsive",figma:"🖌️ Figma",a11y:"♿ WCAG 2.2",design:"🧪 Study design",session:"🎙️ Facilitation",stats:"📊 Severity & stats"};
   const card=(e,t,b)=>`<div class="card"><div class="hcard-h"><span class="e">${e}</span><h3 style="margin:0">${t}</h3></div>${b}</div>`;
@@ -220,7 +220,7 @@ function noteHTML(s,showTopic){
   return `<article class="note ${done?"done":""}" id="n-${s.id}">
    <header class="note-h"><div>${showTopic?`<div class="pill sm">${HB_LABEL[s.topic]}</div>`:""}<h2>${s.t}</h2></div>
     <div class="row noprint" style="gap:8px;align-items:center"><button class="chip ai-ask" onclick="aiAboutNote('${s.id}')" title="Ask the UX mentor about this section">✨ Ask</button><label class="studied noprint"><input type="checkbox" ${done?"checked":""} onchange="markStudied('${s.id}',this.checked)"> Studied</label></div></header>
-   <div class="note-o">${s.o}</div>
+   ${s.def?`<p class="note-def"><b>In one line:</b> ${s.def}</p>`:""}<div class="note-o">${s.o}</div>
    ${typeof DIAGRAMS!=="undefined"&&DIAGRAMS[s.id]?dgHTML(s.id):""}
    ${s.k?`<h4>🔑 Key points</h4><ul class="keys">${li(s.k)}</ul>`:""}
    ${s.ex?`<div class="nbox ex"><b>💡 Example</b><p>${s.ex}</p></div>`:""}
@@ -256,9 +256,9 @@ function renderHB(){
     const gh=GLOSSARY.filter(g=>[g.t,g.f||"",...(g.al||[])].join(" ").toLowerCase().includes(q)).slice(0,6);
     body=(gh.length?`<div class="gl-hits"><b class="sm">📖 Glossary</b><div class="gl-grid">${gh.map(g=>`<div class="gl-item">${glossEntryHTML(g,1)}</div>`).join("")}</div></div>`:"")+`<p class="muted">${hits.length} section${hits.length===1?"":"s"} match “${esc(HBQ)}”</p>`+(hits.map(s=>noteHTML(s,true)).join("")||`<div class="card muted">No notes match. Try a shorter term, e.g. “contrast”, “auto layout”, “SUS”.</div>`);
   } else {
-    const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map(k=>`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)">${HB_LABEL[k]} <span class="tcount"></span></button>`).join("")}<button role="tab" aria-selected="${HB==="glossary"}" class="tab gtab ${HB==="glossary"?"on":""}" onclick="HB='glossary';renderHB();scrollTo(0,0)">📖 Glossary <span class="tcount">${GLOSSARY.length}</span></button></div>`;
+    const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map((k,i)=>{const lv=typeof topicLevel==="function"?topicLevel(k):"",pv=i&&typeof topicLevel==="function"?topicLevel(NOTE_ORDER[i-1]):"";return (lv&&lv!==pv?`<span class="tlvl">${lv}</span>`:"")+`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)"><span class="tnum">${i+1}</span>${HB_LABEL[k]} <span class="tcount"></span></button>`;}).join("")}<button role="tab" aria-selected="${HB==="glossary"}" class="tab gtab ${HB==="glossary"?"on":""}" onclick="HB='glossary';renderHB();scrollTo(0,0)">📖 Glossary <span class="tcount">${GLOSSARY.length}</span></button></div>`;
     if(HB==="glossary") body=tabs+`<div id="glhost">${glossaryHTML()}</div>`; else {
-    const N=NOTES[HB]; const hasRef=!["foundations","research","process","testing","consistency"].includes(HB);
+    const N=NOTES[HB]; const hasRef=!["foundations","research","process","testing","consistency","basics","patterns"].includes(HB);
     const modes=`<div class="seg noprint"><button class="${HBMODE==="notes"?"on":""}" onclick="HBMODE='notes';renderHB()">📘 Study notes</button>${hasRef?`<button class="${HBMODE==="ref"?"on":""}" onclick="HBMODE='ref';renderHB()">⚡ Quick reference</button>`:""}</div>`;
     if(HBMODE==="ref"&&hasRef) body=tabs+modes+`<div class="hb">${refCards(HB)}</div>`;
     else body=tabs+modes+`<div class="notes-wrap"><nav class="toc noprint"><b>${N.icon} ${N.title}</b>${N.sections.map((s,i)=>`<a href="#n-${s.id}" data-id="${s.id}" onclick="event.preventDefault();document.getElementById('n-${s.id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.t}</a>`).join("")}</nav>

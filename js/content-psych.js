@@ -156,13 +156,13 @@ if(typeof DIAGRAMS!=="undefined"){
             plain:["Same fields, plain language and clear grouping",{i:45,e:25,g:20},"Removing jargon and grouping related fields cuts extraneous load. Users now have room to understand."],
             steps:["4 short steps, pre-filled, progressive disclosure",{i:30,e:10,g:25},"Splitting the task lowers the load at any moment, pre-filling removes work, and advanced options appear only when needed."]};
   DIAGRAMS["cp-load"]={t:"Cognitive load: what design can and can't remove",hint:"Pick a version of the insurance form",
-   h:()=>`<div class="iso" style="--base:rotateX(54deg) rotateZ(-22deg)"><div class="floor glass-flat" style="width:460px;height:180px"><span class="floor-lbl">BAR HEIGHT = MENTAL EFFORT · CAPACITY ≈ 100</span><div class="abrow">${[["i","Intrinsic","🧩","167,139,250"],["e","Extraneous","🌀","244,63,94"],["g","Germane","💡","52,211,153"],["t","Total","Σ","251,191,36"]].map(b=>cub(84,70,0,b[3],`<span style="font-size:18px">${b[2]}</span><b>${b[1]}</b><small class="lv"></small>`,`data-k="${b[0]}"`)).join("")}</div></div></div>`,
+   h:()=>`<div class="iso" style="--base:rotateX(54deg) rotateZ(-22deg)"><div class="floor glass-flat" style="width:460px;height:180px"><span class="floor-lbl">BAR HEIGHT = MENTAL EFFORT</span><div class="abrow">${[["i","Intrinsic","🧩","167,139,250"],["e","Extraneous","🌀","244,63,94"],["g","Germane","💡","52,211,153"],["t","Total","🧠","251,191,36"]].map(b=>cub(84,70,0,b[3],`<span style="font-size:18px">${b[2]}</span><b>${b[1]}</b><small class="lv"></small>`,`data-k="${b[0]}"`)).join("")}</div></div></div>`,
    c:()=>Object.entries(V).map(([k,v],i)=>gb(k,v[0],i===0,"data-v")).join(""),
    i0:"<b class='h'>Three kinds of load</b>Intrinsic (the task), extraneous (bad design) and germane (useful learning). Capacity is limited.",
-   init(api){ const D={i:"Intrinsic: insurance itself is complex. Design can split it into steps but not remove it.",e:"Extraneous: clutter, jargon, inconsistent layout. Pure waste, so remove it.",g:"Germane: effort spent understanding the cover. Good design leaves room for it.",t:"Total effort. Above capacity (about 100), people make errors or give up."};
-     const show=k=>{ const [n,l,d]=V[k],t=l.i+l.e+l.g; const H={...l,t}; api.qa(".cub[data-k]").forEach(c=>{const v=H[c.dataset.k]; c.style.setProperty("--h",(v*0.7)+"px"); c.querySelector(".lv").textContent=v; if(c.dataset.k==="t") c.style.setProperty("--c",t>100?"244,63,94":t>85?"251,191,36":"52,211,153");});
-       api.info(`${n} · total ${t} ${t>100?"(over capacity ❌)":"(within capacity ✅)"}`,d); };
-     dgPick(api,D,(k,d)=>[{i:"🧩 Intrinsic load",e:"🌀 Extraneous load",g:"💡 Germane load",t:"Σ Total load"}[k],d]);
+   init(api){ const D={i:"Intrinsic: insurance itself is complex. Design can split it into steps but not remove it.",e:"Extraneous: clutter, jargon, inconsistent layout. Pure waste, so remove it.",g:"Germane: effort spent understanding the cover. Good design leaves room for it.",t:"Total effort. When it goes beyond what working memory can handle, people make errors or give up."};
+     const show=k=>{ const [n,l,d]=V[k],t=l.i+l.e+l.g; const H={...l,t}; api.qa(".cub[data-k]").forEach(c=>{const v=H[c.dataset.k]; c.style.setProperty("--h",(v*0.7)+"px"); c.querySelector(".lv").textContent=""; if(c.dataset.k==="t") c.style.setProperty("--c",t>100?"244,63,94":t>85?"251,191,36":"52,211,153");});
+       api.info(`${n} · ${t>100?"over capacity ❌":"within capacity ✅"}`,d); };
+     dgPick(api,D,(k,d)=>[{i:"🧩 Intrinsic load",e:"🌀 Extraneous load",g:"💡 Germane load",t:"🧠 Total load"}[k],d]);
      dgSeg(api,"v",show); setTimeout(()=>show("clutter"),80); }};})();
 
  /* 5. Biases: helpful nudge vs dark pattern */
@@ -194,9 +194,9 @@ if(typeof DIAGRAMS!=="undefined"){
    const draw=()=>{ const pts=v.map((s,i)=>[80+i*100,y(s)]); api.q(".pe-line").setAttribute("points",pts.map(p=>p.join(",")).join(" "));
      const pk=v.reduce((a,s,i)=>Math.abs(s)>Math.abs(v[a])?i:a,0);
      api.q(".pe-dots").innerHTML=pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===pk||i===4?9:6}" class="${v[i]<0?"neg":"pos"}${i===pk?" pk":""}${i===4?" end":""}"/><text x="${p[0]}" y="${p[1]+(v[i]<0?26:-14)}" text-anchor="middle" class="pe-l">${L[i]}${i===pk?" · peak":""}${i===4?" · end":""}</text>`).join("");
-     const avg=v.reduce((a,b)=>a+b,0)/v.length, rem=(v[pk]+v[4])/2, to10=x=>Math.round((x+4)/8*10*10)/10;
-     api.q(".pe-score").innerHTML=`Average of all steps: <b>${to10(avg)}/10</b> · <span>Remembered (peak + end): <b>${to10(rem)}/10</b></span>`;
-     api.info(`Remembered experience: ${to10(rem)}/10`,rem<0?"Users remember the worst moment and the ending, not the average. Fix those first.":"With the painful peak and the ending fixed, the remembered experience improves far more than polishing average steps would."); };
+     const rem=(v[pk]+v[4])/2, word=x=>x<-1?"😣 poor":x<0.5?"😐 so-so":"😀 good";
+     api.q(".pe-score").innerHTML=`Memory is shaped by the <b>worst moment</b> and the <b>ending</b> · <span>Remembered as <b>${word(rem)}</b></span>`;
+     api.info(`Remembered as ${word(rem)}`,rem<0?"Users remember the worst moment and the ending, not the average. Fix those first.":"With the painful peak and the ending fixed, the remembered experience improves far more than polishing average steps would."); };
    api.qa("[data-f]").forEach(b=>b.addEventListener("click",()=>{ const f=b.dataset.f; api.qa("[data-f]").forEach(x=>x.classList.toggle("on",x===b&&f!=="reset"));
      if(f==="reset") v=[...base]; if(f==="peak") v[3]=1.5; if(f==="end") v[4]=2.5; if(f==="polish") v=v.map((s,i)=>i<3?Math.min(3,s+1):s); draw(); }));
    draw(); }};

@@ -156,9 +156,9 @@ if(typeof DIAGRAMS!=="undefined"){
    const S={rec:[(a,b)=>b[4]*b[3]-a[4]*a[3],"Recommended","A blend of popularity and rating. Fine as a default for browsing, but if it includes paid placement, label those items 'Sponsored'."],
             plh:[(a,b)=>a[2]-b[2],"Price: low to high","Clear, unambiguous label. Users comparing on budget use this most."],
             raw:[(a,b)=>b[3]-a[3],"Rating (raw average)","⚠️ Puma Softride jumps to the top with one 5★ review, above shoes with thousands of reviews. Raw averages from tiny samples mislead."],
-            wr:[(a,b)=>wr(b)-wr(a),"Rating (weighted)","✅ The weighted rating pulls tiny samples towards the overall average, so well-reviewed products rank first. Showing the review count also helps."]};
+            wr:[(a,b)=>wr(b)-wr(a),"Rating (weighted)","✅ A weighted rating also considers how many reviews there are, so one 5★ review no longer beats hundreds of good ones. Showing the review count also helps."]};
    const draw=k=>{ const [fn,n,d]=S[k]; const list=[...PROD].sort(fn);
-     api.q(".srt-list").innerHTML=list.map((p,i)=>`<div class="srt-it"><em>${i+1}</em><span>${p[5]}</span><b>${p[0]}</b><small>₹${p[2].toLocaleString("en-IN")} · ${p[3]}★ (${p[4].toLocaleString("en-IN")} review${p[4]===1?"":"s"})${k==="wr"?` · weighted ${wr(p).toFixed(2)}`:""}</small></div>`).join("");
+     api.q(".srt-list").innerHTML=list.map((p,i)=>`<div class="srt-it"><em>${i+1}</em><span>${p[5]}</span><b>${p[0]}</b><small>₹${p[2].toLocaleString("en-IN")} · ${p[3]}★ (${p[4].toLocaleString("en-IN")} review${p[4]===1?"":"s"})</small></div>`).join("");
      api.info(`Sorted by: ${n}`,d+"<br><span class='sm'>Sorting never removes items, it only changes the order. Always show which sort is active.</span>"); };
    dgSeg(api,"s",draw); draw("rec"); }};
 

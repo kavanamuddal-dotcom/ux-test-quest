@@ -117,10 +117,10 @@ function curveDiagram(o){ return {t:o.t,hint:"Drag the sliders",
       api.q(".v").textContent=Math.round(f(n)*100)+"%"; api.q(".sub").textContent=o.sub;
       const [h,b]=o.info(n,p,f(n),need); api.info(h,b); };
     api.qa("input").forEach(i=>i.addEventListener("input",draw)); draw(); }};}
-DIAGRAMS["he-method"]=curveDiagram({t:"How many evaluators? Problems found = 1 − (1 − λ)ⁿ",nL:"Evaluators",nMax:15,n0:5,pL:"λ: share each one finds",pMin:15,pMax:50,p0:31,target:.85,sub:"of problems found",
-  info:(n,p,f,need)=>[`${n} evaluator${n>1?"s":""} find ≈ ${Math.round(f*100)}% of the problems`,`Each evaluator finds about ${Math.round(p*100)}% alone (Nielsen & Landauer's model). The curve flattens fast: you'd need <b>${need}</b> evaluators to reach 85%. That's why <b>3–5 independent evaluators</b> is the usual sweet spot, with findings aggregated afterwards.`]});
-DIAGRAMS["sd-sample"]=curveDiagram({t:"Problem discovery: P(seen at least once) = 1 − (1 − p)ⁿ",nL:"Participants (n)",nMax:30,n0:5,pL:"p: share of users affected",pMin:5,pMax:60,p0:31,target:.85,sub:"chance to see it",
-  info:(n,p,f,need)=>[`With ${n} users, a problem affecting ${Math.round(p*100)}% of users is seen ${Math.round(f*100)}% of the time`,`To reach 85% you need <b>${need}</b> participants. Common problems (p≈31%) show up with ~5 users; rare ones (p=10%) need ~18. That's why formative studies run <b>several small rounds</b>, and why 5 users can't tell you <i>how many</i> people are affected.`]});
+DIAGRAMS["he-method"]=curveDiagram({t:"How many evaluators do you need?",nL:"Evaluators",nMax:15,n0:5,pL:"Share of problems each evaluator finds",pMin:15,pMax:50,p0:31,target:.85,sub:"of problems found",
+  info:(n,p,f,need)=>[`${n} evaluator${n>1?"s":""} find ≈ ${Math.round(f*100)}% of the problems`,`Each evaluator finds about ${Math.round(p*100)}% alone The curve flattens fast: you'd need <b>${need}</b> evaluators to reach 85%. That's why <b>3–5 independent evaluators</b> is the usual sweet spot, with findings aggregated afterwards.`]});
+DIAGRAMS["sd-sample"]=curveDiagram({t:"How many participants to spot a problem?",nL:"Participants",nMax:30,n0:5,pL:"Share of users affected",pMin:5,pMax:60,p0:31,target:.85,sub:"chance to see it",
+  info:(n,p,f,need)=>[`With ${n} users, a problem affecting ${Math.round(p*100)}% of users is seen ${Math.round(f*100)}% of the time`,`To reach 85% you need <b>${need}</b> participants. Common problems (affecting about a third of users) show up with ~5 users; rare ones (1 in 10 users) need many more. That's why formative studies run <b>several small rounds</b>, and why 5 users can't tell you <i>how many</i> people are affected.`]});
 
 /* ---------------- UI DESIGN ---------------- */
 (()=>{const L={
@@ -165,14 +165,14 @@ DIAGRAMS["ui-laws"]={t:"Laws of UX playground: Fitts's law & Hick's law",tilt:fa
     const fitts=()=>{ const W=+api.q(".rw").value, D=+api.q(".rd").value, ID=Math.log2(D/W+1), MT=100+150*ID;
       api.q(".ow").textContent=W+"px"; api.q(".od").textContent=D+"px";
       lane.innerHTML=`<button class="fstart" title="Start">●<small>start</small></button><i class="fpath" style="left:46px;width:${D-W/2}px"></i><button class="ftarget glass" style="left:${30+D-W/2}px;width:${W}px;height:${W}px"></button>
-        <div class="fread glass">ID = log₂(D/W + 1) = <b>${ID.toFixed(2)} bits</b><br>Predicted time ≈ <b>${Math.round(MT)} ms</b><div class="fbar"><i style="width:${Math.min(100,MT/10)}%"></i></div>${times.length?`Your clicks: ${times.map(t=>`<b>${t}ms</b>`).join(" · ")}`:"Click ● then the target to time yourself"}</div>`;
+        <div class="fread glass">Difficulty: <b>${ID<2?"easy 🟢":ID<3.5?"medium 🟡":"hard 🔴"}</b> · smaller and farther = slower<div class="fbar"><i style="width:${Math.min(100,MT/10)}%"></i></div>${times.length?`Your clicks: ${times.map(t=>`<b>${t}ms</b>`).join(" · ")}`:"Click ● then the target to time yourself"}</div>`;
       lane.querySelector(".fstart").onclick=()=>{t0=performance.now(); lane.querySelector(".ftarget").classList.add("armed");};
       lane.querySelector(".ftarget").onclick=()=>{ if(!t0) return; times=[Math.round(performance.now()-t0),...times].slice(0,3); t0=0; fitts(); };
-      api.info("🎯 Fitts's law: bigger and closer = faster",`Movement time grows with the <b>index of difficulty</b>. Make frequent targets big and close (touch: ≥44–48 pt/dp), keep destructive actions far from frequent ones, and use screen edges and corners, which are effectively infinitely deep for a mouse. <span class="sm">(Illustrative constants a=100 ms, b=150 ms/bit.)</span>`); };
+      api.info("🎯 Fitts's law: bigger and closer = faster",`The farther and smaller a target, the longer it takes to hit. Make frequent targets big and close (touch: ≥44–48 pt/dp), keep destructive actions far from frequent ones, and use screen edges and corners, which are effectively infinitely deep for a mouse. <span class="sm">(Illustrative constants a=100 ms, b=150 ms/bit.)</span>`); };
     const hick=()=>{ const n=+api.q(".rnh").value, RT=200*Math.log2(n+1), opts=OPTS.slice(0,n); api.q(".onh").textContent=n;
       lane.innerHTML=grouped?`<div class="hgrid grp">${CAT.map(([c,a,b])=>{const items=OPTS.slice(a,b).filter(o=>opts.includes(o)); return items.length?`<div class="hcat glass"><b>${c}</b>${items.map(o=>`<span class="hopt ${o==="Flights"?"rec":""}">${o==="Flights"?"★ ":""}${o}</span>`).join("")}</div>`:"";}).join("")}</div>`
-        :`<div class="hgrid">${opts.map(o=>`<span class="hopt glass">${o}</span>`).join("")}</div><div class="fread glass" style="position:absolute;right:12px;bottom:12px">Decision time ∝ log₂(n+1) ≈ <b>${Math.round(RT)} ms</b></div>`;
-      api.info("🧭 Hick's law: more choices = slower decisions",grouped?"<b>Grouping</b> lets people skip whole categories, and a <b>recommended default</b> (★) lets many decide in one step. Curate, group, set defaults and disclose progressively instead of showing everything at once.":`${n} equal-weight options. Decision time grows logarithmically with the number of choices. Toggle <b>Group + recommend</b> to see the fix.`); };
+        :`<div class="hgrid">${opts.map(o=>`<span class="hopt glass">${o}</span>`).join("")}</div><div class="fread glass" style="position:absolute;right:12px;bottom:12px">${n} choices · decision speed: <b>${n<=4?"quick 🟢":n<=8?"slower 🟡":"slow 🔴"}</b></div>`;
+      api.info("🧭 Hick's law: more choices = slower decisions",grouped?"<b>Grouping</b> lets people skip whole categories, and a <b>recommended default</b> (★) lets many decide in one step. Curate, group, set defaults and disclose progressively instead of showing everything at once.":`${n} equal-weight options. The more choices, the longer people take to decide. Toggle <b>Group + recommend</b> to see the fix.`); };
     const draw=()=>law==="fitts"?fitts():hick();
     dgSeg(api,"l",l=>{law=l; api.q(".fc").hidden=l!=="fitts"; api.q(".hc").hidden=l!=="hick"; draw();});
     api.q("[data-g]").addEventListener("click",e=>{grouped=!grouped;e.currentTarget.classList.toggle("on",grouped);draw();});
@@ -338,7 +338,7 @@ const BASE=[[1,1,2],[2,2,3],[3,4,4]];
 const EX=[["Inconsistent icon style one person mentioned","Mismatched button labels several noticed","Low-contrast placeholder text everyone squinted at"],
           ["A few hesitated at an ambiguous filter label","Some had to re-enter data after a back-navigation","Most missed the promo-code field and asked for help"],
           ["1 of 8 entered a 10× medication dose without noticing","Some couldn't recover from a payment error","Most couldn't find how to cancel the subscription"]];
-DIAGRAMS["st-sev"]={t:"Severity = frequency × impact (+ persistence & risk)",hint:"Click a bar · try the modifiers",
+DIAGRAMS["st-sev"]={t:"Severity: how often it happens, how bad it is, and risk",hint:"Click a bar · try the modifiers",
   h:()=>`<div class="iso" style="--base:rotateX(56deg) rotateZ(-38deg)"><div class="floor glass-flat sevf"><span class="floor-lbl">IMPACT ↓ · FREQUENCY →</span><div class="sgrid">${[0,1,2].map(i=>[0,1,2].map(f=>`<div class="scell" data-k="${i}-${f}"></div>`).join("")).join("")}</div>
     ${FQ.map((q,f)=>`<span class="sax fx" style="left:${86+f*96}px">${q}</span>`).join("")}${IM.map((q,i)=>`<span class="sax iy" style="top:${50+i*96}px">${q}</span>`).join("")}</div></div>`,
   c:()=>gb("1","🔁 Persistent (users can't learn around it)",false,"data-per")+gb("1","⚖️ Safety, money or legal risk",false,"data-risk"),
@@ -354,9 +354,9 @@ DIAGRAMS["st-sev"]={t:"Severity = frequency × impact (+ persistence & risk)",hi
     api.q("[data-risk]").addEventListener("click",e=>{risk=!risk;e.currentTarget.classList.toggle("on",risk);draw();});
     draw(); setTimeout(()=>{sel="2-0";draw();},300); }};})();
 
-DIAGRAMS["st-ci"]={t:"Confidence interval for a completion rate (adjusted Wald)",hint:"Drag successes and sample size",
+DIAGRAMS["st-ci"]={t:"How sure can you be? The likely range behind a small-sample result",hint:"Drag how many succeeded and how many took part",
   h:()=>`<div class="iso" style="--base:rotateX(30deg)"><div class="citrack glass-flat">${[0,25,50,75,100].map(v=>`<span class="cit" style="left:${v}%">${v}%</span>`).join("")}<div class="ciwald"></div><div class="ciband glass"></div><div class="cipin"><b></b></div></div></div>`,
-  c:()=>`<label>Successes x <input type="range" class="rcx" min="0" max="10" value="8"><b class="ocx"></b></label><label>Participants n <input type="range" class="rcn" min="2" max="100" value="10"><b class="ocn"></b></label>${gb("1","Compare naive Wald",false,"data-wald")}`,
+  c:()=>`<label>Succeeded <input type="range" class="rcx" min="0" max="10" value="8"><b class="ocx"></b></label><label>Participants <input type="range" class="rcn" min="2" max="100" value="10"><b class="ocn"></b></label>`,
   init(api){ let wald=false; const rx=api.q(".rcx"), rn=api.q(".rcn");
     const draw=()=>{ const n=+rn.value; rx.max=n; if(+rx.value>n) rx.value=n; const x=+rx.value;
       const pa=(x+2)/(n+4), se=Math.sqrt(pa*(1-pa)/(n+4)), lo=Math.max(0,pa-1.96*se), hi=Math.min(1,pa+1.96*se);
@@ -366,8 +366,8 @@ DIAGRAMS["st-ci"]={t:"Confidence interval for a completion rate (adjusted Wald)"
       Object.assign(api.q(".ciwald").style,{left:Math.max(0,wl)*100+"%",width:(Math.min(1,wh)-Math.max(0,wl))*100+"%",opacity:wald?1:0});
       api.q(".cipin").style.left=p*100+"%"; api.q(".cipin b").textContent=Math.round(p*100)+"%";
       const L=Math.round(lo*100),H=Math.round(hi*100);
-      api.info(`${x}/${n} completed → 95% CI ${L}%–${H}%`,`Say: <i>“We're 95% confident the true completion rate is between ${L}% and ${H}%.”</i> The interval is <b>${H-L} points wide</b>${n<=12?". Small samples give wide intervals, so report them rather than a bare percentage":". More participants make it narrower"}.${wald?` <span style="color:#fda4af">Naive Wald: ${Math.round(wl*100)}% to ${Math.round(wh*100)}%${wl<0||wh>1?". It escapes the 0–100% range, which is why we use the adjusted version":", which is too narrow for small samples"}.</span>`:""}`); };
-    rx.addEventListener("input",draw); rn.addEventListener("input",draw); api.q("[data-wald]").addEventListener("click",e=>{wald=!wald;e.currentTarget.classList.toggle("on",wald);draw();}); draw(); }};
+      api.info(`${x} of ${n} completed → likely range ${L}%–${H}%`,`Say: <i>“We're 95% confident the true completion rate is between ${L}% and ${H}%.”</i> The interval is <b>${H-L} points wide</b>${n<=12?". Small samples give wide intervals, so report them rather than a bare percentage":". More participants make it narrower"}.${wald?` <span style="color:#fda4af">Naive Wald: ${Math.round(wl*100)}% to ${Math.round(wh*100)}%${wl<0||wh>1?". It escapes the 0–100% range, which is why we use the adjusted version":", which is too narrow for small samples"}.</span>`:""}`); };
+    rx.addEventListener("input",draw); rn.addEventListener("input",draw); draw(); }};
 
 /* ---------------- RESEARCH METHODS & UX PROCESS ---------------- */
 (()=>{const PH={

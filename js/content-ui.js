@@ -141,7 +141,7 @@ TIPS.push(
 /* ---------- Handbook reference cards for UI design ---------- */
 const UI_HANDBOOK = [
  {e:"⚖️",t:"Laws of UX: cheat sheet",dl:[
-  ["Fitts's law","Time to a target ∝ distance ÷ size. Big, close targets for frequent actions; edges and corners are 'infinite' on desktop."],
+  ["Fitts's law","The farther and smaller a target, the longer it takes to hit. Big, close targets for frequent actions; edges and corners are 'infinite' on desktop."],
   ["Hick's law","Decision time grows with the number of choices. Curate, group, set defaults, disclose progressively."],
   ["Jakob's law","Users expect your product to work like the ones they already know. Innovate on value, not on conventions."],
   ["Miller's law","Working memory holds ~4–7 chunks. Chunk information; don't make people remember across screens."],

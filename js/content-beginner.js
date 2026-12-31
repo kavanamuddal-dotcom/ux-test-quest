@@ -1,23 +1,23 @@
 /* =====================================================================
-   LEVEL 1 · BEGINNER
+   UX BASICS + UI COMPONENTS & PATTERNS (the first topics in study order)
    Two Handbook topics (UX basics; UI components & patterns), 8 sections,
    8 interactive diagrams, 2 quiz missions in a new first chapter,
-   badges, glossary entries. Also defines CURRICULUM: the learning order
-   of every Handbook topic, grouped by level (applyCurriculum()).
+   badges, glossary entries. Also defines CURRICULUM: the study order
+   of every Handbook topic (applyCurriculum()).
    Loaded after content-consistency.js. Guards keep it runnable in CI.
    ===================================================================== */
 
-/* ---------------- CURRICULUM ORDER ---------------- */
-const CURRICULUM=[
- ["beginner",   "🌱 Beginner",     ["basics","ui","patterns","foundations","heur","figma"]],
- ["intermediate","🌿 Intermediate",["process","research","design","session","testing","consistency","platforms","psych","interact","a11y"]],
- ["advanced",   "🌳 Advanced",     ["stats","inclusive","behaviour","trust","ai","futures","strategy"]]];
+/* ---------------- STUDY ORDER ---------------- */
+const CURRICULUM=[ /* study order: each topic builds on the ones before it */
+ "basics","ui","patterns","foundations","heur","figma",
+ "process","research","design","session","testing","consistency","platforms",
+ "psych","onboard","search","tables","notify","motion","theming","perf","i18n",
+ "a11y","stats","inclusive","behaviour","trust","voice","ai","omni","futures","strategy"];
 function applyCurriculum(){
-  const want=CURRICULUM.flatMap(l=>l[2]).filter(k=>NOTES[k]);
+  const want=CURRICULUM.filter(k=>NOTES[k]);
   const rest=NOTE_ORDER.filter(k=>!want.includes(k));
   NOTE_ORDER.splice(0,NOTE_ORDER.length,...want,...rest);
 }
-function topicLevel(k){ const l=CURRICULUM.find(l=>l[2].includes(k)); return l?l[1]:""; }
 
 /* ---------------- TOPIC: UX BASICS ---------------- */
 NOTES.basics={icon:"🌱",title:"UX basics",intro:"Start here. What UX and UI actually mean, what makes something usable, and the design principles every other topic builds on.",sections:[

@@ -247,6 +247,11 @@ function hbProgress(){
   document.querySelectorAll(".tab[data-t]").forEach(b=>{const t=b.dataset.t,secs=NOTES[t].sections,d=secs.filter(s=>S.studied[s.id]).length;b.querySelector(".tcount").textContent=d===secs.length?"✓":`${d}/${secs.length}`;});
 }
 function hbSearch(v){ HBQ=v; clearTimeout(_noteT); _noteT=setTimeout(()=>{ renderHB(); const i=document.getElementById("hbq"); i.focus(); i.setSelectionRange(v.length,v.length); },200); }
+function hbNav(k){
+  const i=NOTE_ORDER.indexOf(k),p=NOTE_ORDER[i-1],n=NOTE_ORDER[i+1];
+  const b=(t,dir)=>`<button class="hbn-${dir}" onclick="HB='${t}';HBMODE='notes';renderHB();scrollTo(0,0)"><small>${dir==="prev"?"← Previous":"Next →"} · topic ${NOTE_ORDER.indexOf(t)+1} of ${NOTE_ORDER.length}</small><b>${HB_LABEL[t]}</b></button>`;
+  return `<nav class="hbnav noprint">${p?b(p,"prev"):"<span></span>"}${n?b(n,"next"):`<span class="hbn-end">🎓 You've reached the last topic.</span>`}</nav>`;
+}
 function renderHB(){
   const strip=h=>h.replace(/<[^>]+>/g,"");
   let body="";
@@ -256,13 +261,13 @@ function renderHB(){
     const gh=GLOSSARY.filter(g=>[g.t,g.f||"",...(g.al||[])].join(" ").toLowerCase().includes(q)).slice(0,6);
     body=(gh.length?`<div class="gl-hits"><b class="sm">📖 Glossary</b><div class="gl-grid">${gh.map(g=>`<div class="gl-item">${glossEntryHTML(g,1)}</div>`).join("")}</div></div>`:"")+`<p class="muted">${hits.length} section${hits.length===1?"":"s"} match “${esc(HBQ)}”</p>`+(hits.map(s=>noteHTML(s,true)).join("")||`<div class="card muted">No notes match. Try a shorter term, e.g. “contrast”, “auto layout”, “SUS”.</div>`);
   } else {
-    const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map((k,i)=>{const lv=typeof topicLevel==="function"?topicLevel(k):"",pv=i&&typeof topicLevel==="function"?topicLevel(NOTE_ORDER[i-1]):"";return (lv&&lv!==pv?`<span class="tlvl">${lv}</span>`:"")+`<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)"><span class="tnum">${i+1}</span>${HB_LABEL[k]} <span class="tcount"></span></button>`;}).join("")}<button role="tab" aria-selected="${HB==="glossary"}" class="tab gtab ${HB==="glossary"?"on":""}" onclick="HB='glossary';renderHB();scrollTo(0,0)">📖 Glossary <span class="tcount">${GLOSSARY.length}</span></button></div>`;
+    const tabs=`<div class="tabs" role="tablist">${NOTE_ORDER.map((k,i)=>{return `<button role="tab" data-t="${k}" aria-selected="${HB===k}" class="tab ${HB===k?"on":""}" onclick="HB='${k}';renderHB();scrollTo(0,0)"><span class="tnum">${i+1}</span>${HB_LABEL[k]} <span class="tcount"></span></button>`;}).join("")}<button role="tab" aria-selected="${HB==="glossary"}" class="tab gtab ${HB==="glossary"?"on":""}" onclick="HB='glossary';renderHB();scrollTo(0,0)">📖 Glossary <span class="tcount">${GLOSSARY.length}</span></button></div>`;
     if(HB==="glossary") body=tabs+`<div id="glhost">${glossaryHTML()}</div>`; else {
     const N=NOTES[HB]; const hasRef=!["foundations","research","process","testing","consistency","basics","patterns"].includes(HB);
     const modes=`<div class="seg noprint"><button class="${HBMODE==="notes"?"on":""}" onclick="HBMODE='notes';renderHB()">📘 Study notes</button>${hasRef?`<button class="${HBMODE==="ref"?"on":""}" onclick="HBMODE='ref';renderHB()">⚡ Quick reference</button>`:""}</div>`;
     if(HBMODE==="ref"&&hasRef) body=tabs+modes+`<div class="hb">${refCards(HB)}</div>`;
-    else body=tabs+modes+`<div class="notes-wrap"><nav class="toc noprint"><b>${N.icon} ${N.title}</b>${N.sections.map((s,i)=>`<a href="#n-${s.id}" data-id="${s.id}" onclick="event.preventDefault();document.getElementById('n-${s.id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.t}</a>`).join("")}</nav>
-      <div class="notes"><div class="card note-intro"><h2 style="margin:0 0 4px">${N.icon} ${N.title}</h2><p class="muted" style="margin:0">${N.intro}</p><p class="sm muted" style="margin:8px 0 0">💡 Click any <span class="term" style="pointer-events:none">underlined term</span> for its meaning, or double-click any word to look it up.</p></div>${N.sections.map(s=>noteHTML(s)).join("")}</div></div>`;
+    else body=tabs+modes+`<div class="notes-wrap"><nav class="toc noprint"><span class="sm muted">Topic ${NOTE_ORDER.indexOf(HB)+1} of ${NOTE_ORDER.length}</span><b>${N.icon} ${N.title}</b>${N.sections.map((s,i)=>`<a href="#n-${s.id}" data-id="${s.id}" onclick="event.preventDefault();document.getElementById('n-${s.id}').scrollIntoView({behavior:'smooth'})">${i+1}. ${s.t}</a>`).join("")}</nav>
+      <div class="notes"><div class="card note-intro"><h2 style="margin:0 0 4px">${N.icon} ${N.title}</h2><p class="muted" style="margin:0">${N.intro}</p><p class="sm muted" style="margin:8px 0 0">💡 Click any <span class="term" style="pointer-events:none">underlined term</span> for its meaning, or double-click any word to look it up.</p></div>${N.sections.map(s=>noteHTML(s)).join("")}${hbNav(HB)}</div></div>`;
   } }
   main().innerHTML=`<div class="hb-top noprint"><input id="hbq" class="hbq" type="search" placeholder="🔎 Search all notes (e.g. contrast, auto layout, SUS, sample size)…" value="${esc(HBQ)}" oninput="hbSearch(this.value)">
     <div id="hbprog" class="hbprog"></div><button class="btn plain sm" onclick="window.print()">🖨️ Print / PDF</button></div>${body}`;

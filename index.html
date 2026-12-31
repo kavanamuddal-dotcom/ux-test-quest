@@ -47,6 +47,11 @@
 <script src="js/sim.js"></script>
 <script src="js/ai.js"></script>
 <script>DB.init().then(st=>{loadState(st);boot();});
-if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  const hadSW=!!navigator.serviceWorker.controller; let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(hadSW&&!reloaded){ reloaded=true; sessionStorage.setItem("uxq.updated","1"); location.reload(); } });
+  addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
+  addEventListener("load",()=>{ if(sessionStorage.getItem("uxq.updated")){ sessionStorage.removeItem("uxq.updated"); setTimeout(()=>{ if(typeof toast==="function") toast("✨ Updated to the latest version"); },800); } });
+}</script>
 </body>
 </html>

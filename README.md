@@ -25,7 +25,7 @@ Every push to `main` runs the **Check & deploy** GitHub Actions workflow (`.gith
 You don't need to install anything. Progress is saved in your browser (localStorage).
 
 ## What's inside
-34 missions across 10 chapters on a career map. Missions unlock in order; turn on *Free play* in Profile to skip ahead.
+35 missions across 10 chapters on a career map. Missions unlock in order; turn on *Free play* in Profile to skip ahead.
 
 | Chapter | Missions |
 |---|---|
@@ -38,9 +38,9 @@ You don't need to install anything. Progress is saved in your browser (localStor
 | 7 · In the Lab | 2 live **Observation Room** sessions (watch a participant think aloud, flag issues in real time, rate severity) · Facilitation Under Pressure |
 | 8 · Inclusive Design | 3 WCAG audits, including the WCAG 2.2 criteria (focus obscured, dragging, accessible auth, redundant entry) |
 | 9 · Analysis & Stats | Severity Triage · Stats Lab (adjusted-Wald CIs, geometric means, SRM, peeking, SUS percentiles) |
-| 10 · Certification | 27-question mixed exam. Score 70% to unlock a printable certificate |
+| 10 · Certification | 28-question mixed exam. Score 70% to unlock a printable certificate |
 
-There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 29 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 129 sections across 17 topics, numbered in study order, each building on the one before, with Previous / Next buttons between topics (UX basics, UI components & patterns, foundations, **UX research methods**, **types of testing**, **UX design process end to end**, heuristics, UI design, **consistency models**, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with a **clickable glossary of 363 terms** (click any underlined term, or double-click any word, for its full form and meaning; plus a 📖 Glossary tab A–Z) and **47 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
+There are also XP levels on a career ladder (UX Researcher → Head of UX Research), 30 badges, a skill radar, a mentor character (Maya), and a **Handbook with study notes**: 134 sections across 18 topics, numbered in study order, each building on the one before, with Previous / Next buttons between topics (UX basics, UI components & patterns, foundations, **UX research methods**, **types of testing**, **UX design process end to end**, heuristics, UI design, **consistency models**, Material & Apple + responsive, Figma, study design, facilitation, WCAG 2.2, metrics & stats), with a **clickable glossary of 380 terms** (click any underlined term, or double-click any word, for its full form and meaning; plus a 📖 Glossary tab A–Z) and **52 interactive 3D / glassmorphism diagrams** (Double Diamond, journey map, card sort, Auto Layout playground, responsive simulator, Fitts/Hick playground, severity matrix, confidence intervals and more). Each section has an overview, key points, an example, common mistakes, a tester's tip and links to practice missions. You can search all notes, mark sections as studied, write your own notes (saved in the browser database) and print or save as PDF. Each topic also has a ⚡ Quick reference view with cheat-sheet cards.
 
 **Keys:** A–D to answer · 0–4 for severity · Enter for next · Space to flag in the Observation Room · P to pause · Esc to close dialogs.
 
@@ -63,6 +63,7 @@ js/content-consistency.js  Consistency models topic (visual, functional, interna
 js/content-beginner.js  UX basics and UI components & patterns topics (8 sections with one-line definitions, examples, 8 diagrams), 2 quiz missions in a new first chapter, and CURRICULUM (the Handbook's study order)
 js/content-psych.js  Topic 14 · Cognitive psychology (processing stages, attention, memory, cognitive load, biases, emotion), Psychology Lab mission, 6 diagrams
 js/content-onboard.js  Topic 15 · Onboarding & first-run experience (time to value, patterns, sign-up and permissions, empty states, activation metrics), Onboarding Lab mission, 5 diagrams
+js/content-search.js  Topic 16 · Search, filtering & sorting (search box and autocomplete, results and zero-results pages, faceted filters, sorting, search analytics), Search & Filter Lab mission, 5 diagrams
 js/content-figma.js Figma essentials chapter; wires extra missions, badges, exam recipe
 js/db.js            browser database (IndexedDB, localStorage fallback), backup export/import
 js/engine.js        state, XP, badges, sound, effects
